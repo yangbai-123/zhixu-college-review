@@ -35,3 +35,21 @@ run(`bankQuery='ambiguous';state.level='CET-6';go('bank');`);assert.equal(run('f
 run(`mathFilter='线性代数';mathTopic='参数与矩阵秩';go('math');`);assert.equal(run('filteredMath().length'),20);
 run(`mathPage=1;go('math');`);assert.ok(node('#content').innerHTML.includes('变式 20'));
 console.log('PASS: 535 entries, IDs/options, 9 views, pagination/search, unseen-first, escaping, submit idempotence, saved-session restore');
+// Subject selection resets stale filters and persists the chosen course.
+run("mathTopic='参数与矩阵秩';mathStatus='已完成';mathPage=4;bankQuery='stale';");
+click({action:'select-course',course:'概率统计'});
+assert.equal(run('page'),'math');assert.equal(run('mathFilter'),'概率统计');
+assert.equal(run('mathTopic'),'全部');assert.equal(run('mathStatus'),'全部');assert.equal(run('mathPage'),0);
+assert.equal(run('filteredMath().length'),61);assert.equal(run('state.course'),'概率统计');
+assert.equal(JSON.parse(storage.get('zhixu-review-v1')).course,'概率统计');
+click({action:'course-diagnosis',kind:'math'});
+assert.equal(run('diagnosisScope'),'数学');assert.equal(run('diagnosisArea'),'概率统计');
+assert.ok(run("scopeKnowledge().length")>0);assert.ok(run("scopeKnowledge().every(p=>p.area==='概率统计')"));
+click({action:'select-course',course:'CET-6'});
+assert.equal(run('page'),'english');assert.equal(run('state.level'),'CET-6');assert.equal(run('bankQuery'),'');
+run("start('全部')");assert.ok(run("session.ids.every(id=>Knowledge.byId.get(id).level==='CET-6')"));
+click({action:'subject-group',value:'数学'});run("go('home')");
+assert.ok(node('#content').innerHTML.includes('选择线性代数'));assert.ok(!node('#content').innerHTML.includes('选择大学英语四级'));
+const previous=run('state.course');click({action:'select-course',course:'programming'});
+assert.equal(run('page'),'programming');assert.equal(run('state.course'),previous);
+console.log('PASS: subject routing, clean filters, persistent preference, scoped diagnostics, CET-6 deck, course groups, planned-module handling');
