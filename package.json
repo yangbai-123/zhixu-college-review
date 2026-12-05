@@ -1,0 +1,12 @@
+{
+  "name": "zhixu-college-review",
+  "version": "0.2.0",
+  "private": true,
+  "description": "大学生复习工作台：四六级与数学分章练习",
+  "scripts": {
+    "build": "python3 scripts/build_bank.py",
+    "test": "node tests/check_app.cjs",
+    "check:math": "python3 tests/check_math.py",
+    "serve": "python3 -m http.server 4173 --directory dist"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "newEnglish": 280,
+  "newMathVariants": 240,
+  "vocabularyConcepts": 100,
+  "vocabularyTasks": 200,
+  "newGrammar": 30,
+  "newTranslation": 20,
+  "newPassages": 10,
+  "newReadingQuestions": 30,
+  "newMathFamilies": 12,
+  "mathBySubject": {
+    "高等数学": 100,
+    "线性代数": 80,
+    "概率统计": 60
+  },
+  "englishTotal": 292,
+  "mathTotal": 243,
+  "total": 535
+}

@@ -1,0 +1,31 @@
+# 级别|考点|题干|正确选项|干扰1|干扰2|干扰3|解析
+4|主谓一致|Each of the students _____ a copy of the schedule.|has|have|are having|were having|each 作主语中心词时按单数处理；此句陈述目前的持有状态。
+4|现在完成时|She _____ at this college since September and still studies here.|has studied|studied|had studied|will study|since 引出的起点与持续至现在的状态相配，使用现在完成时。
+4|过去进行时|At exactly eight last night, I _____ notes in the library.|was reviewing|review|have reviewed|will review|明确过去某时正在进行的动作，使用 was/were doing。
+4|被动语态|The old bridge _____ in 1998.|was built|built|has built|is building|桥是建造的承受者；1998 是过去时间，使用一般过去时的被动语态。
+4|非谓语动词|The teacher suggested _____ the instructions again.|reading|to read|read|to reading|suggest 后直接接动词时用动名词 reading，不用 suggest to do。
+4|不定式|They decided _____ the experiment until Monday.|to postpone|postponing|postpone|to postponing|decide 后接 to do，表示决定做某事。
+4|定语从句|The student _____ won the award thanked her teachers.|who|which|where|whose|先行词是人，从句缺主语，用 who。
+4|介词搭配|He is responsible _____ booking the classroom.|for|with|at|from|be responsible for 后接名词或动名词，表示负责某事。
+4|比较级|This explanation is _____ than the one in the old guide.|clearer|clearest|clear|the clearest|than 表明两者比较，选比较级 clearer。
+4|条件状语从句|If it _____ tomorrow, we will hold the meeting indoors.|rains|will rain|rained|has rained yesterday|一般将来的真实条件句，if 从句通常用一般现在时，主句用将来时。
+4|过去完成时|By the time the lecture started, she _____ all the handouts.|had printed|prints|will print|has printing|打印发生在过去的讲座开始之前，用过去完成时表达过去的过去。
+4|不可数名词|The tutor gave me _____ useful advice about revision.|some|an|many|a few|advice 通常不可数，可用 some 修饰，不能直接用 an、many、a few。
+4|关系副词|This is the room _____ we held the discussion.|where|which|who|whose|从句 we held the discussion 结构完整，需地点状语 where。
+4|情态动词|You _____ wear protective glasses in this laboratory; it is a compulsory rule.|must|might|would|used to|compulsory rule 表示强制要求，因此用 must，而非可能性或过去习惯。
+4|让步状语从句|_____ the task was difficult, the group finished it on time.|Although|Because|Unless|So that|两分句构成让步关系：虽然困难，仍按时完成，用 Although。
+6|否定倒装|Rarely _____ such a detailed explanation in an introductory textbook.|have I seen|I have seen|I saw|I seeing|否定意义副词 Rarely 位于句首，主句部分倒装 have I seen。
+6|虚拟条件句|If the team had checked the figures, it _____ the error before publication.|would have found|will find|would find|has found|与过去事实相反的条件句，主句用 would have done。
+6|混合虚拟语气|If I had accepted that job last year, I _____ in another city now.|would be living|would have lived|will live|had lived|条件指去年，结果指现在，因此主句用 would be living。
+6|主语从句|_____ the results can be replicated remains uncertain.|Whether|If that|Because|Although|句首主语从句表达是否，选 Whether；If that 不能形成所需结构。
+6|同位语从句|The claim _____ the treatment works needs further testing.|that|which|what|whose|that 引导同位语从句解释 claim 的内容，在从句中不充当成分。
+6|非限制性定语从句|The revised model, _____ was released yesterday, includes a new variable.|which|that|what|whose|非限制性定语从句指代物且缺主语，用 which，不用 that。
+6|分词结构|_____ the instructions carefully, she began the experiment.|Having read|Having been read|To be read|Readed|主动完成阅读先于主句动作，逻辑主语为 she，用 Having read。
+6|动名词被动式|He objected to _____ without his consent.|being recorded|recording him|be recorded|have recorded|object to 中 to 是介词，其后需动名词；he 是被录制者，用 being recorded。
+6|形式宾语|The interface makes _____ easier for users to find archived files.|it|that|this|what|make it + 形容词 + for sb. + to do，it 是形式宾语。
+6|强调句|It was the missing control group _____ weakened the comparison.|that|what|where|whose|强调句 It was…that… 突出主语 the missing control group。
+6|主谓一致|Neither the supervisor nor the assistants _____ available yesterday.|were|was|is|has been|neither…nor…连接主语时，此处按邻近复数 assistants 用 were；yesterday 限定过去。
+6|条件倒装|_____ I known about the closure, I would have taken another route.|Had|Were|Should|Did|Had I known 相当于 If I had known，表示与过去事实相反的条件。
+6|比较结构|The more carefully you define the variables, _____ the comparison becomes.|the more meaningful|more meaningful than|the most meaningful|most meaningfully|the + 比较级，the + 比较级，表示越……越……。
+6|过去将来时|In her email last Tuesday, she said she _____ the revised draft the following day.|would send|will send|sends|has sent|过去的 said 为参照，the following day 指当时尚未来临的次日，用 would send。
+6|平行结构|The course aims to develop reasoning skills and _____ independent inquiry.|to encourage|encouraging|encouraged|to encouraging|and 连接并列不定式 to develop 和 to encourage，结构平行。

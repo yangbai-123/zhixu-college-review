@@ -1,0 +1,101 @@
+# 级别|词汇|本句义项|原创例句|用法说明
+4|abandon|放弃|The team had to abandon the outdoor experiment because of the storm.|abandon a plan 表示放弃计划。
+4|absorb|吸收|The dry soil can absorb a large amount of water.|此处指物质吸收液体。
+4|accurate|准确的|An accurate address helps the driver find the building.|修饰 address，强调信息准确。
+4|achieve|实现|She worked steadily to achieve her goal of finishing the project.|achieve a goal 表示实现目标。
+4|adapt|适应|It took him a month to adapt to life in the new city.|adapt to 后接名词或动名词。
+4|admit|承认|The student was willing to admit his mistake.|admit a mistake 表示承认错误。
+4|afford|负担得起|They cannot afford the rent for a larger apartment.|afford 此处与经济承受能力有关。
+4|approach|接近|We could see the train approach the station.|此处 approach 用作动词，不加 to。
+4|arrange|安排|Please arrange a meeting with the project supervisor.|arrange a meeting 表示安排会议。
+4|attach|附上|Remember to attach your report to the email.|attach A to B 表示把 A 附在 B 上。
+4|available|可供使用的|A quiet study room is available on the second floor.|此处指房间可供使用。
+4|aware|意识到的|Students should be aware of the deadline for applications.|be aware of 表示知道或意识到。
+4|benefit|益处|One benefit of the new timetable is a longer lunch break.|one benefit of… 指某事的一项益处。
+4|brief|简短的|The teacher gave a brief explanation before the activity.|修饰 explanation，指篇幅短。
+4|challenge|挑战|Learning to manage a large team was a new challenge for her.|此处 challenge 是名词。
+4|compare|比较|Compare the two methods before choosing one for the task.|compare 此处指考察异同。
+4|concentrate|集中注意力|He turned off his phone to concentrate on the lecture.|concentrate on 表示集中精力于。
+4|confirm|确认|Please confirm the time of your appointment by email.|confirm the time 表示核实并确认时间。
+4|consider|考虑|We should consider the cost before buying new equipment.|consider 后可接名词或动名词。
+4|contain|包含|This box may contain some fragile glass objects.|此处强调容器内装有某物。
+4|contribute|贡献|Every member can contribute ideas to the discussion.|contribute…to… 表示向某活动贡献内容。
+4|convenient|方便的|The station is convenient for students living nearby.|convenient 表示使用或到达方便。
+4|decrease|减少|The number of printing errors began to decrease after the update.|此处 decrease 作不及物动词。
+4|deliver|递送|The company will deliver the books to the school tomorrow.|deliver…to… 表示把物品送到某处。
+4|depend|依赖|Some plants depend on insects to carry their pollen.|depend on 表示依靠。
+4|describe|描述|Can you describe the main features of the new device?|describe 后直接接描述对象。
+4|develop|培养|The workshop helps students develop practical research skills.|此处 develop skills 表示培养技能。
+4|efficient|高效的|An efficient heating system uses less energy for the same output.|强调投入较少而完成相同任务。
+4|encourage|鼓励|The teacher tried to encourage every student to ask questions.|encourage sb. to do sth. 表示鼓励某人做某事。
+4|essential|必不可少的|Clean drinking water is essential for human health.|be essential for 表示对某事不可或缺。
+4|evidence|证据|The committee asked for evidence to support the claim.|evidence 通常为不可数名词。
+4|expand|扩大|The library plans to expand its collection of science books.|expand a collection 指扩大收藏规模。
+4|familiar|熟悉的|The route looked familiar because she had walked it before.|此处 familiar 描述已见过的路线。
+4|flexible|灵活的|A flexible timetable allows students to change their study hours.|此处强调安排可调整。
+4|improve|改善|The changes should improve the quality of the service.|improve the quality 指改善质量。
+4|include|包括|The price does not include breakfast or transport.|include 此处说明价格包含的项目。
+4|independent|独立的|The review was carried out by an independent research team.|此处指团队具有独立性。
+4|maintain|维持|Regular repairs help maintain the building in good condition.|maintain…in good condition 指保持良好状态。
+4|notice|注意到|Did you notice the change in the classroom layout?|此处 notice 是动词。
+4|obtain|获得|You must obtain permission before entering the laboratory.|obtain permission 表示获得许可。
+4|participate|参加|More students want to participate in the community project.|participate in 表示参加某活动。
+4|prevent|阻止|The safety cover can prevent objects from falling into the machine.|prevent…from doing… 表示阻止某事发生。
+4|provide|提供|The school will provide free meals for visiting students.|provide sth. for sb. 表示为某人提供某物。
+4|reduce|降低|The new lamps can reduce the amount of electricity used.|reduce the amount 表示减少数量。
+4|reliable|可靠的|A reliable source gives information that can be checked.|reliable 表示值得信赖。
+4|require|需要|This experiment may require more time than we expected.|require 后直接接所需事物。
+4|respond|回应|Please respond to the invitation before Friday.|respond to 表示对某事作出回应。
+4|specific|具体的|The guide gives specific instructions for each step.|specific instructions 指具体而明确的指示。
+4|temporary|临时的|The library has moved to a temporary building during repairs.|此处指修缮期间暂时使用的建筑。
+4|volunteer|志愿者|Each volunteer received training before helping at the event.|此处 volunteer 是名词，指志愿服务的人。
+6|ambiguous|有歧义的|The ambiguous wording allowed readers to interpret the rule in two ways.|指措辞存在不止一种解释。
+6|arbitrary|任意的|The committee rejected an arbitrary limit that had no clear justification.|此处指决定缺少明确依据。
+6|coherent|连贯的|The essay presents a coherent argument from its opening to its conclusion.|coherent argument 指论证各部分衔接合理。
+6|compelling|有说服力的|The witness provided a compelling explanation of the missing records.|此处强调解释有说服力。
+6|comprehensive|全面的|The review gives a comprehensive account of the available evidence.|强调覆盖范围广且充分。
+6|concede|承认|The author was forced to concede that the original estimate was too low.|concede that… 常表示让步承认。
+6|constrain|限制|A small budget can constrain the scope of a research project.|强调条件对行动范围的约束。
+6|controversial|有争议的|The controversial proposal divided members of the committee.|指观点或方案引发分歧。
+6|correlate|相关联|The study asks whether longer travel times correlate with lower attendance.|correlate with 表示相关，不自动表示因果。
+6|credible|可信的|The report needs a credible source for its central claim.|credible source 指可信的信息来源。
+6|deteriorate|恶化|The condition of the unused building continued to deteriorate.|此处为不及物动词，指状况变差。
+6|discrepancy|差异|An auditor noticed a discrepancy between the invoice and the payment record.|between… 指两个记录之间不一致。
+6|distort|歪曲|Removing a sentence from its context can distort the speaker's meaning.|此处指造成对原意的错误呈现。
+6|diverse|多样的|The course introduces students to diverse approaches to urban planning.|强调方法种类丰富。
+6|elaborate|详细阐述|Could you elaborate on the reasons for changing the schedule?|elaborate on 是详细解释某事。
+6|empirical|基于实证的|The model needs empirical support from carefully collected observations.|指依据观测或实验取得的证据。
+6|enhance|增强|Clear labels can enhance the usability of a complex interface.|enhance usability 指提升易用性。
+6|explicit|明确的|Participants received explicit instructions about how to withdraw.|explicit 指直接清楚表达。
+6|feasible|可行的|The engineers checked whether the proposed repair was feasible.|强调方案在现实条件下能实施。
+6|fluctuate|波动|Daily energy demand can fluctuate with changes in the weather.|指数量上下变化。
+6|formulate|系统地提出|The group met to formulate a clear research question.|formulate a question 指明确地构思并表述问题。
+6|hypothesis|假说|The experiment was designed to test a hypothesis about plant growth.|假说需要接受检验，不等于已证实结论。
+6|implicit|隐含的|There was an implicit assumption that all participants had internet access.|implicit assumption 指未被明说的假设。
+6|incentive|激励因素|A travel allowance can be an incentive to accept a distant placement.|此处指促使行动的奖励或条件。
+6|incompatible|不相容的|The two file formats are incompatible with the old software.|incompatible with 表示无法兼容。
+6|inevitable|不可避免的|Without repairs, further damage to the leaking roof was inevitable.|强调在所述条件下无法避免。
+6|infer|推断|We cannot infer the cause of the delay from this record alone.|infer…from… 表示根据证据推断。
+6|inherent|固有的|The review discusses risks inherent in this type of investment.|inherent in 表示某事本身具有。
+6|integrate|整合|The revised course will integrate theory with practical exercises.|integrate…with… 表示将两者结合。
+6|intervene|干预|The tutor decided to intervene when the disagreement stopped the discussion.|指介入正在发生的情况。
+6|justify|证明合理|The expected benefits must justify the additional expense.|此处指使开支具有充分理由。
+6|marginal|微小的|The second version offered only a marginal improvement in speed.|marginal improvement 指很小的改善。
+6|mitigate|减轻|Extra insulation can mitigate the effects of extreme heat.|mitigate the effects 指减轻影响。
+6|novel|新颖的|The team proposed a novel way to measure water loss.|此处 novel 为形容词，不是“小说”。
+6|objective|客观的|An objective assessment should consider evidence that challenges the initial view.|此处 objective 为形容词，强调依据事实。
+6|plausible|看似合理的|The explanation is plausible, but further evidence is needed.|plausible 不等于已经证实。
+6|preliminary|初步的|The preliminary results will be checked before publication.|初步结果仍需后续核验。
+6|prevalent|普遍存在的|The report examines a practice prevalent among large publishing companies.|prevalent among 指在某群体中常见。
+6|reconcile|调和|The new model attempts to reconcile two apparently conflicting findings.|指使看似冲突的结果得到一致解释。
+6|refine|改进完善|Feedback from readers helped the author refine the argument.|强调在已有基础上细化改进。
+6|refute|驳倒|One carefully documented counterexample can refute a universal claim.|指用证据证明一个论断不成立。
+6|robust|稳健的|A robust conclusion should not depend on a single unusual observation.|此处强调结论对个别变化不敏感。
+6|scrutinize|仔细审查|Reviewers will scrutinize the methods before accepting the paper.|指非常细致地检查。
+6|subsequent|随后的|Subsequent experiments used a larger and more varied sample.|修饰随后进行的实验。
+6|substantial|大量的|The project required a substantial amount of preparation.|此处强调准备量很大。
+6|tentative|暂定的|The tentative conclusion may change when more data become available.|强调结论尚未最终确定。
+6|underlying|潜在的|The investigation focused on the underlying causes of the repeated failures.|指表面现象背后的原因。
+6|viable|能够切实运作的|The team needs a viable plan that can operate within the available budget.|强调方案可持续或切实运作。
+6|warrant|足以构成理由|The small difference does not warrant a major change in policy.|warrant 作动词，指足以支持某行动。
+6|withstand|经受住|The equipment must withstand repeated exposure to high temperatures.|强调承受考验而不失效。

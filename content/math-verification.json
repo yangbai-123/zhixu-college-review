@@ -1,0 +1,2162 @@
+[
+  {
+    "id": "m-limit-01",
+    "family": "limit",
+    "a": 2,
+    "expected": "1/4"
+  },
+  {
+    "id": "m-derivative-01",
+    "family": "derivative",
+    "n": 3,
+    "b": 2,
+    "c": 1,
+    "point": 2,
+    "expected": "14"
+  },
+  {
+    "id": "m-integral-01",
+    "family": "integral",
+    "n": 2,
+    "b": 3,
+    "upper": 2,
+    "expected": "26/3"
+  },
+  {
+    "id": "m-parts-01",
+    "family": "parts",
+    "c": 1,
+    "k": 2,
+    "expectedExpression": "(5*exp(4)-(3)*exp(2))/4"
+  },
+  {
+    "id": "m-minimum-01",
+    "family": "minimum",
+    "a": 2,
+    "center": -9,
+    "base": 5
+  },
+  {
+    "id": "m-determinant-01",
+    "family": "determinant",
+    "matrix": [
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        5
+      ]
+    ],
+    "expected": 6
+  },
+  {
+    "id": "m-system-01",
+    "family": "system",
+    "coef": 3,
+    "rhs": 1,
+    "rhs2": 5,
+    "x": -1,
+    "y": 2
+  },
+  {
+    "id": "m-rank-01",
+    "family": "rank",
+    "p": 2,
+    "q": 3,
+    "critical": 6
+  },
+  {
+    "id": "m-eigenvalue-01",
+    "family": "eigenvalue",
+    "matrix": [
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        3
+      ]
+    ],
+    "eigenvalues": [
+      1,
+      3
+    ]
+  },
+  {
+    "id": "m-conditional-01",
+    "family": "conditional",
+    "sides": 4,
+    "expected": "1/7"
+  },
+  {
+    "id": "m-bayes-01",
+    "family": "bayes",
+    "prior": "3/25",
+    "pa": "1/50",
+    "pb": "3/50",
+    "expected": "22/23"
+  },
+  {
+    "id": "m-binomial-01",
+    "family": "binomial",
+    "n": 3,
+    "p": "2/5",
+    "mean": "6/5",
+    "variance": "18/25"
+  },
+  {
+    "id": "m-limit-02",
+    "family": "limit",
+    "a": 3,
+    "expected": "1/6"
+  },
+  {
+    "id": "m-derivative-02",
+    "family": "derivative",
+    "n": 4,
+    "b": 3,
+    "c": 2,
+    "point": 3,
+    "expected": "111"
+  },
+  {
+    "id": "m-integral-02",
+    "family": "integral",
+    "n": 3,
+    "b": 4,
+    "upper": 3,
+    "expected": "153/4"
+  },
+  {
+    "id": "m-parts-02",
+    "family": "parts",
+    "c": 2,
+    "k": 3,
+    "expectedExpression": "(11*exp(6)-(8)*exp(3))/9"
+  },
+  {
+    "id": "m-minimum-02",
+    "family": "minimum",
+    "a": 3,
+    "center": -8,
+    "base": 7
+  },
+  {
+    "id": "m-determinant-02",
+    "family": "determinant",
+    "matrix": [
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        6
+      ]
+    ],
+    "expected": 9
+  },
+  {
+    "id": "m-system-02",
+    "family": "system",
+    "coef": 4,
+    "rhs": 3,
+    "rhs2": 12,
+    "x": 0,
+    "y": 3
+  },
+  {
+    "id": "m-rank-02",
+    "family": "rank",
+    "p": 3,
+    "q": 4,
+    "critical": 12
+  },
+  {
+    "id": "m-eigenvalue-02",
+    "family": "eigenvalue",
+    "matrix": [
+      [
+        2,
+        3
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "eigenvalues": [
+      2,
+      4
+    ]
+  },
+  {
+    "id": "m-conditional-02",
+    "family": "conditional",
+    "sides": 5,
+    "expected": "1/9"
+  },
+  {
+    "id": "m-bayes-02",
+    "family": "bayes",
+    "prior": "4/25",
+    "pa": "3/100",
+    "pb": "7/100",
+    "expected": "49/53"
+  },
+  {
+    "id": "m-binomial-02",
+    "family": "binomial",
+    "n": 4,
+    "p": "3/5",
+    "mean": "12/5",
+    "variance": "24/25"
+  },
+  {
+    "id": "m-limit-03",
+    "family": "limit",
+    "a": 4,
+    "expected": "1/8"
+  },
+  {
+    "id": "m-derivative-03",
+    "family": "derivative",
+    "n": 5,
+    "b": 4,
+    "c": 3,
+    "point": 1,
+    "expected": "9"
+  },
+  {
+    "id": "m-integral-03",
+    "family": "integral",
+    "n": 4,
+    "b": 5,
+    "upper": 1,
+    "expected": "27/10"
+  },
+  {
+    "id": "m-parts-03",
+    "family": "parts",
+    "c": 3,
+    "k": 1,
+    "expectedExpression": "(4*exp(2)-(3)*exp(1))/1"
+  },
+  {
+    "id": "m-minimum-03",
+    "family": "minimum",
+    "a": 4,
+    "center": -7,
+    "base": 9
+  },
+  {
+    "id": "m-determinant-03",
+    "family": "determinant",
+    "matrix": [
+      [
+        4,
+        4
+      ],
+      [
+        1,
+        7
+      ]
+    ],
+    "expected": 24
+  },
+  {
+    "id": "m-system-03",
+    "family": "system",
+    "coef": 2,
+    "rhs": 5,
+    "rhs2": 9,
+    "x": 1,
+    "y": 4
+  },
+  {
+    "id": "m-rank-03",
+    "family": "rank",
+    "p": 4,
+    "q": 5,
+    "critical": 20
+  },
+  {
+    "id": "m-eigenvalue-03",
+    "family": "eigenvalue",
+    "matrix": [
+      [
+        3,
+        4
+      ],
+      [
+        0,
+        5
+      ]
+    ],
+    "eigenvalues": [
+      3,
+      5
+    ]
+  },
+  {
+    "id": "m-conditional-03",
+    "family": "conditional",
+    "sides": 6,
+    "expected": "1/11"
+  },
+  {
+    "id": "m-bayes-03",
+    "family": "bayes",
+    "prior": "1/5",
+    "pa": "1/25",
+    "pb": "2/25",
+    "expected": "8/9"
+  },
+  {
+    "id": "m-binomial-03",
+    "family": "binomial",
+    "n": 5,
+    "p": "4/5",
+    "mean": "4",
+    "variance": "4/5"
+  },
+  {
+    "id": "m-limit-04",
+    "family": "limit",
+    "a": 5,
+    "expected": "1/10"
+  },
+  {
+    "id": "m-derivative-04",
+    "family": "derivative",
+    "n": 6,
+    "b": 1,
+    "c": 4,
+    "point": 2,
+    "expected": "193"
+  },
+  {
+    "id": "m-integral-04",
+    "family": "integral",
+    "n": 1,
+    "b": 6,
+    "upper": 2,
+    "expected": "14"
+  },
+  {
+    "id": "m-parts-04",
+    "family": "parts",
+    "c": 4,
+    "k": 2,
+    "expectedExpression": "(11*exp(4)-(9)*exp(2))/4"
+  },
+  {
+    "id": "m-minimum-04",
+    "family": "minimum",
+    "a": 1,
+    "center": -6,
+    "base": 11
+  },
+  {
+    "id": "m-determinant-04",
+    "family": "determinant",
+    "matrix": [
+      [
+        5,
+        5
+      ],
+      [
+        2,
+        8
+      ]
+    ],
+    "expected": 30
+  },
+  {
+    "id": "m-system-04",
+    "family": "system",
+    "coef": 3,
+    "rhs": 3,
+    "rhs2": 5,
+    "x": 2,
+    "y": 1
+  },
+  {
+    "id": "m-rank-04",
+    "family": "rank",
+    "p": 1,
+    "q": 6,
+    "critical": 6
+  },
+  {
+    "id": "m-eigenvalue-04",
+    "family": "eigenvalue",
+    "matrix": [
+      [
+        4,
+        1
+      ],
+      [
+        0,
+        6
+      ]
+    ],
+    "eigenvalues": [
+      4,
+      6
+    ]
+  },
+  {
+    "id": "m-conditional-04",
+    "family": "conditional",
+    "sides": 7,
+    "expected": "1/13"
+  },
+  {
+    "id": "m-bayes-04",
+    "family": "bayes",
+    "prior": "6/25",
+    "pa": "1/100",
+    "pb": "9/100",
+    "expected": "57/59"
+  },
+  {
+    "id": "m-binomial-04",
+    "family": "binomial",
+    "n": 6,
+    "p": "1/5",
+    "mean": "6/5",
+    "variance": "24/25"
+  },
+  {
+    "id": "m-limit-05",
+    "family": "limit",
+    "a": 6,
+    "expected": "1/12"
+  },
+  {
+    "id": "m-derivative-05",
+    "family": "derivative",
+    "n": 2,
+    "b": 2,
+    "c": 5,
+    "point": 3,
+    "expected": "8"
+  },
+  {
+    "id": "m-integral-05",
+    "family": "integral",
+    "n": 2,
+    "b": 7,
+    "upper": 3,
+    "expected": "81/2"
+  },
+  {
+    "id": "m-parts-05",
+    "family": "parts",
+    "c": 5,
+    "k": 3,
+    "expectedExpression": "(20*exp(6)-(17)*exp(3))/9"
+  },
+  {
+    "id": "m-minimum-05",
+    "family": "minimum",
+    "a": 2,
+    "center": -5,
+    "base": 13
+  },
+  {
+    "id": "m-determinant-05",
+    "family": "determinant",
+    "matrix": [
+      [
+        6,
+        1
+      ],
+      [
+        3,
+        9
+      ]
+    ],
+    "expected": 51
+  },
+  {
+    "id": "m-system-05",
+    "family": "system",
+    "coef": 4,
+    "rhs": 0,
+    "rhs2": 6,
+    "x": -2,
+    "y": 2
+  },
+  {
+    "id": "m-rank-05",
+    "family": "rank",
+    "p": 2,
+    "q": 7,
+    "critical": 14
+  },
+  {
+    "id": "m-eigenvalue-05",
+    "family": "eigenvalue",
+    "matrix": [
+      [
+        5,
+        2
+      ],
+      [
+        0,
+        7
+      ]
+    ],
+    "eigenvalues": [
+      5,
+      7
+    ]
+  },
+  {
+    "id": "m-conditional-05",
+    "family": "conditional",
+    "sides": 8,
+    "expected": "1/15"
+  },
+  {
+    "id": "m-bayes-05",
+    "family": "bayes",
+    "prior": "7/25",
+    "pa": "1/50",
+    "pb": "1/20",
+    "expected": "45/52"
+  },
+  {
+    "id": "m-binomial-05",
+    "family": "binomial",
+    "n": 7,
+    "p": "2/5",
+    "mean": "14/5",
+    "variance": "42/25"
+  },
+  {
+    "id": "m-limit-06",
+    "family": "limit",
+    "a": 7,
+    "expected": "1/14"
+  },
+  {
+    "id": "m-derivative-06",
+    "family": "derivative",
+    "n": 3,
+    "b": 3,
+    "c": 6,
+    "point": 1,
+    "expected": "6"
+  },
+  {
+    "id": "m-integral-06",
+    "family": "integral",
+    "n": 3,
+    "b": 8,
+    "upper": 1,
+    "expected": "17/4"
+  },
+  {
+    "id": "m-parts-06",
+    "family": "parts",
+    "c": 6,
+    "k": 1,
+    "expectedExpression": "(7*exp(2)-(6)*exp(1))/1"
+  },
+  {
+    "id": "m-minimum-06",
+    "family": "minimum",
+    "a": 3,
+    "center": -4,
+    "base": 15
+  },
+  {
+    "id": "m-determinant-06",
+    "family": "determinant",
+    "matrix": [
+      [
+        7,
+        2
+      ],
+      [
+        1,
+        10
+      ]
+    ],
+    "expected": 68
+  },
+  {
+    "id": "m-system-06",
+    "family": "system",
+    "coef": 2,
+    "rhs": 2,
+    "rhs2": 5,
+    "x": -1,
+    "y": 3
+  },
+  {
+    "id": "m-rank-06",
+    "family": "rank",
+    "p": 3,
+    "q": 8,
+    "critical": 24
+  },
+  {
+    "id": "m-eigenvalue-06",
+    "family": "eigenvalue",
+    "matrix": [
+      [
+        6,
+        3
+      ],
+      [
+        0,
+        8
+      ]
+    ],
+    "eigenvalues": [
+      6,
+      8
+    ]
+  },
+  {
+    "id": "m-conditional-06",
+    "family": "conditional",
+    "sides": 9,
+    "expected": "1/17"
+  },
+  {
+    "id": "m-bayes-06",
+    "family": "bayes",
+    "prior": "8/25",
+    "pa": "3/100",
+    "pb": "3/50",
+    "expected": "17/21"
+  },
+  {
+    "id": "m-binomial-06",
+    "family": "binomial",
+    "n": 8,
+    "p": "3/5",
+    "mean": "24/5",
+    "variance": "48/25"
+  },
+  {
+    "id": "m-limit-07",
+    "family": "limit",
+    "a": 8,
+    "expected": "1/16"
+  },
+  {
+    "id": "m-derivative-07",
+    "family": "derivative",
+    "n": 4,
+    "b": 4,
+    "c": 7,
+    "point": 2,
+    "expected": "36"
+  },
+  {
+    "id": "m-integral-07",
+    "family": "integral",
+    "n": 4,
+    "b": 9,
+    "upper": 2,
+    "expected": "122/5"
+  },
+  {
+    "id": "m-parts-07",
+    "family": "parts",
+    "c": 7,
+    "k": 2,
+    "expectedExpression": "(17*exp(4)-(15)*exp(2))/4"
+  },
+  {
+    "id": "m-minimum-07",
+    "family": "minimum",
+    "a": 4,
+    "center": -3,
+    "base": 17
+  },
+  {
+    "id": "m-determinant-07",
+    "family": "determinant",
+    "matrix": [
+      [
+        8,
+        3
+      ],
+      [
+        2,
+        11
+      ]
+    ],
+    "expected": 82
+  },
+  {
+    "id": "m-system-07",
+    "family": "system",
+    "coef": 3,
+    "rhs": 4,
+    "rhs2": 12,
+    "x": 0,
+    "y": 4
+  },
+  {
+    "id": "m-rank-07",
+    "family": "rank",
+    "p": 4,
+    "q": 9,
+    "critical": 36
+  },
+  {
+    "id": "m-eigenvalue-07",
+    "family": "eigenvalue",
+    "matrix": [
+      [
+        7,
+        4
+      ],
+      [
+        0,
+        9
+      ]
+    ],
+    "eigenvalues": [
+      7,
+      9
+    ]
+  },
+  {
+    "id": "m-conditional-07",
+    "family": "conditional",
+    "sides": 10,
+    "expected": "1/19"
+  },
+  {
+    "id": "m-bayes-07",
+    "family": "bayes",
+    "prior": "9/25",
+    "pa": "1/25",
+    "pb": "7/100",
+    "expected": "28/37"
+  },
+  {
+    "id": "m-binomial-07",
+    "family": "binomial",
+    "n": 9,
+    "p": "4/5",
+    "mean": "36/5",
+    "variance": "36/25"
+  },
+  {
+    "id": "m-limit-08",
+    "family": "limit",
+    "a": 9,
+    "expected": "1/18"
+  },
+  {
+    "id": "m-derivative-08",
+    "family": "derivative",
+    "n": 5,
+    "b": 1,
+    "c": 8,
+    "point": 3,
+    "expected": "406"
+  },
+  {
+    "id": "m-integral-08",
+    "family": "integral",
+    "n": 1,
+    "b": 10,
+    "upper": 3,
+    "expected": "99/2"
+  },
+  {
+    "id": "m-parts-08",
+    "family": "parts",
+    "c": 8,
+    "k": 3,
+    "expectedExpression": "(29*exp(6)-(26)*exp(3))/9"
+  },
+  {
+    "id": "m-minimum-08",
+    "family": "minimum",
+    "a": 1,
+    "center": -2,
+    "base": 19
+  },
+  {
+    "id": "m-determinant-08",
+    "family": "determinant",
+    "matrix": [
+      [
+        9,
+        4
+      ],
+      [
+        3,
+        12
+      ]
+    ],
+    "expected": 96
+  },
+  {
+    "id": "m-system-08",
+    "family": "system",
+    "coef": 4,
+    "rhs": 2,
+    "rhs2": 5,
+    "x": 1,
+    "y": 1
+  },
+  {
+    "id": "m-rank-08",
+    "family": "rank",
+    "p": 1,
+    "q": 10,
+    "critical": 10
+  },
+  {
+    "id": "m-eigenvalue-08",
+    "family": "eigenvalue",
+    "matrix": [
+      [
+        8,
+        1
+      ],
+      [
+        0,
+        10
+      ]
+    ],
+    "eigenvalues": [
+      8,
+      10
+    ]
+  },
+  {
+    "id": "m-conditional-08",
+    "family": "conditional",
+    "sides": 11,
+    "expected": "1/21"
+  },
+  {
+    "id": "m-bayes-08",
+    "family": "bayes",
+    "prior": "2/5",
+    "pa": "1/100",
+    "pb": "2/25",
+    "expected": "12/13"
+  },
+  {
+    "id": "m-binomial-08",
+    "family": "binomial",
+    "n": 10,
+    "p": "1/5",
+    "mean": "2",
+    "variance": "8/5"
+  },
+  {
+    "id": "m-limit-09",
+    "family": "limit",
+    "a": 10,
+    "expected": "1/20"
+  },
+  {
+    "id": "m-derivative-09",
+    "family": "derivative",
+    "n": 6,
+    "b": 2,
+    "c": 9,
+    "point": 1,
+    "expected": "8"
+  },
+  {
+    "id": "m-integral-09",
+    "family": "integral",
+    "n": 2,
+    "b": 11,
+    "upper": 1,
+    "expected": "35/6"
+  },
+  {
+    "id": "m-parts-09",
+    "family": "parts",
+    "c": 9,
+    "k": 1,
+    "expectedExpression": "(10*exp(2)-(9)*exp(1))/1"
+  },
+  {
+    "id": "m-minimum-09",
+    "family": "minimum",
+    "a": 2,
+    "center": -1,
+    "base": 21
+  },
+  {
+    "id": "m-determinant-09",
+    "family": "determinant",
+    "matrix": [
+      [
+        10,
+        5
+      ],
+      [
+        1,
+        13
+      ]
+    ],
+    "expected": 125
+  },
+  {
+    "id": "m-system-09",
+    "family": "system",
+    "coef": 2,
+    "rhs": 4,
+    "rhs2": 6,
+    "x": 2,
+    "y": 2
+  },
+  {
+    "id": "m-rank-09",
+    "family": "rank",
+    "p": 2,
+    "q": 11,
+    "critical": 22
+  },
+  {
+    "id": "m-eigenvalue-09",
+    "family": "eigenvalue",
+    "matrix": [
+      [
+        9,
+        2
+      ],
+      [
+        0,
+        11
+      ]
+    ],
+    "eigenvalues": [
+      9,
+      11
+    ]
+  },
+  {
+    "id": "m-conditional-09",
+    "family": "conditional",
+    "sides": 12,
+    "expected": "1/23"
+  },
+  {
+    "id": "m-bayes-09",
+    "family": "bayes",
+    "prior": "11/25",
+    "pa": "1/50",
+    "pb": "9/100",
+    "expected": "63/74"
+  },
+  {
+    "id": "m-binomial-09",
+    "family": "binomial",
+    "n": 11,
+    "p": "2/5",
+    "mean": "22/5",
+    "variance": "66/25"
+  },
+  {
+    "id": "m-limit-10",
+    "family": "limit",
+    "a": 11,
+    "expected": "1/22"
+  },
+  {
+    "id": "m-derivative-10",
+    "family": "derivative",
+    "n": 2,
+    "b": 3,
+    "c": 10,
+    "point": 2,
+    "expected": "7"
+  },
+  {
+    "id": "m-integral-10",
+    "family": "integral",
+    "n": 3,
+    "b": 12,
+    "upper": 2,
+    "expected": "28"
+  },
+  {
+    "id": "m-parts-10",
+    "family": "parts",
+    "c": 10,
+    "k": 2,
+    "expectedExpression": "(23*exp(4)-(21)*exp(2))/4"
+  },
+  {
+    "id": "m-minimum-10",
+    "family": "minimum",
+    "a": 3,
+    "center": 0,
+    "base": 23
+  },
+  {
+    "id": "m-determinant-10",
+    "family": "determinant",
+    "matrix": [
+      [
+        11,
+        1
+      ],
+      [
+        2,
+        14
+      ]
+    ],
+    "expected": 152
+  },
+  {
+    "id": "m-system-10",
+    "family": "system",
+    "coef": 3,
+    "rhs": 1,
+    "rhs2": 7,
+    "x": -2,
+    "y": 3
+  },
+  {
+    "id": "m-rank-10",
+    "family": "rank",
+    "p": 3,
+    "q": 12,
+    "critical": 36
+  },
+  {
+    "id": "m-eigenvalue-10",
+    "family": "eigenvalue",
+    "matrix": [
+      [
+        10,
+        3
+      ],
+      [
+        0,
+        12
+      ]
+    ],
+    "eigenvalues": [
+      10,
+      12
+    ]
+  },
+  {
+    "id": "m-conditional-10",
+    "family": "conditional",
+    "sides": 13,
+    "expected": "1/25"
+  },
+  {
+    "id": "m-bayes-10",
+    "family": "bayes",
+    "prior": "12/25",
+    "pa": "3/100",
+    "pb": "1/20",
+    "expected": "65/101"
+  },
+  {
+    "id": "m-binomial-10",
+    "family": "binomial",
+    "n": 12,
+    "p": "3/5",
+    "mean": "36/5",
+    "variance": "72/25"
+  },
+  {
+    "id": "m-limit-11",
+    "family": "limit",
+    "a": 12,
+    "expected": "1/24"
+  },
+  {
+    "id": "m-derivative-11",
+    "family": "derivative",
+    "n": 3,
+    "b": 4,
+    "c": 11,
+    "point": 3,
+    "expected": "31"
+  },
+  {
+    "id": "m-integral-11",
+    "family": "integral",
+    "n": 4,
+    "b": 13,
+    "upper": 3,
+    "expected": "1071/10"
+  },
+  {
+    "id": "m-parts-11",
+    "family": "parts",
+    "c": 11,
+    "k": 3,
+    "expectedExpression": "(38*exp(6)-(35)*exp(3))/9"
+  },
+  {
+    "id": "m-minimum-11",
+    "family": "minimum",
+    "a": 4,
+    "center": 1,
+    "base": 25
+  },
+  {
+    "id": "m-determinant-11",
+    "family": "determinant",
+    "matrix": [
+      [
+        12,
+        2
+      ],
+      [
+        3,
+        15
+      ]
+    ],
+    "expected": 174
+  },
+  {
+    "id": "m-system-11",
+    "family": "system",
+    "coef": 4,
+    "rhs": 3,
+    "rhs2": 15,
+    "x": -1,
+    "y": 4
+  },
+  {
+    "id": "m-rank-11",
+    "family": "rank",
+    "p": 4,
+    "q": 13,
+    "critical": 52
+  },
+  {
+    "id": "m-eigenvalue-11",
+    "family": "eigenvalue",
+    "matrix": [
+      [
+        11,
+        4
+      ],
+      [
+        0,
+        13
+      ]
+    ],
+    "eigenvalues": [
+      11,
+      13
+    ]
+  },
+  {
+    "id": "m-conditional-11",
+    "family": "conditional",
+    "sides": 14,
+    "expected": "1/27"
+  },
+  {
+    "id": "m-bayes-11",
+    "family": "bayes",
+    "prior": "13/25",
+    "pa": "1/25",
+    "pb": "3/50",
+    "expected": "18/31"
+  },
+  {
+    "id": "m-binomial-11",
+    "family": "binomial",
+    "n": 13,
+    "p": "4/5",
+    "mean": "52/5",
+    "variance": "52/25"
+  },
+  {
+    "id": "m-limit-12",
+    "family": "limit",
+    "a": 13,
+    "expected": "1/26"
+  },
+  {
+    "id": "m-derivative-12",
+    "family": "derivative",
+    "n": 4,
+    "b": 1,
+    "c": 12,
+    "point": 1,
+    "expected": "5"
+  },
+  {
+    "id": "m-integral-12",
+    "family": "integral",
+    "n": 1,
+    "b": 14,
+    "upper": 1,
+    "expected": "15/2"
+  },
+  {
+    "id": "m-parts-12",
+    "family": "parts",
+    "c": 12,
+    "k": 1,
+    "expectedExpression": "(13*exp(2)-(12)*exp(1))/1"
+  },
+  {
+    "id": "m-minimum-12",
+    "family": "minimum",
+    "a": 1,
+    "center": 2,
+    "base": 27
+  },
+  {
+    "id": "m-determinant-12",
+    "family": "determinant",
+    "matrix": [
+      [
+        13,
+        3
+      ],
+      [
+        1,
+        16
+      ]
+    ],
+    "expected": 205
+  },
+  {
+    "id": "m-system-12",
+    "family": "system",
+    "coef": 2,
+    "rhs": 1,
+    "rhs2": 2,
+    "x": 0,
+    "y": 1
+  },
+  {
+    "id": "m-rank-12",
+    "family": "rank",
+    "p": 1,
+    "q": 14,
+    "critical": 14
+  },
+  {
+    "id": "m-eigenvalue-12",
+    "family": "eigenvalue",
+    "matrix": [
+      [
+        12,
+        1
+      ],
+      [
+        0,
+        14
+      ]
+    ],
+    "eigenvalues": [
+      12,
+      14
+    ]
+  },
+  {
+    "id": "m-conditional-12",
+    "family": "conditional",
+    "sides": 15,
+    "expected": "1/29"
+  },
+  {
+    "id": "m-bayes-12",
+    "family": "bayes",
+    "prior": "14/25",
+    "pa": "1/100",
+    "pb": "7/100",
+    "expected": "11/13"
+  },
+  {
+    "id": "m-binomial-12",
+    "family": "binomial",
+    "n": 14,
+    "p": "1/5",
+    "mean": "14/5",
+    "variance": "56/25"
+  },
+  {
+    "id": "m-limit-13",
+    "family": "limit",
+    "a": 14,
+    "expected": "1/28"
+  },
+  {
+    "id": "m-derivative-13",
+    "family": "derivative",
+    "n": 5,
+    "b": 2,
+    "c": 13,
+    "point": 2,
+    "expected": "82"
+  },
+  {
+    "id": "m-integral-13",
+    "family": "integral",
+    "n": 2,
+    "b": 15,
+    "upper": 2,
+    "expected": "98/3"
+  },
+  {
+    "id": "m-parts-13",
+    "family": "parts",
+    "c": 13,
+    "k": 2,
+    "expectedExpression": "(29*exp(4)-(27)*exp(2))/4"
+  },
+  {
+    "id": "m-minimum-13",
+    "family": "minimum",
+    "a": 2,
+    "center": 3,
+    "base": 29
+  },
+  {
+    "id": "m-determinant-13",
+    "family": "determinant",
+    "matrix": [
+      [
+        14,
+        4
+      ],
+      [
+        2,
+        17
+      ]
+    ],
+    "expected": 230
+  },
+  {
+    "id": "m-system-13",
+    "family": "system",
+    "coef": 3,
+    "rhs": 3,
+    "rhs2": 7,
+    "x": 1,
+    "y": 2
+  },
+  {
+    "id": "m-rank-13",
+    "family": "rank",
+    "p": 2,
+    "q": 15,
+    "critical": 30
+  },
+  {
+    "id": "m-eigenvalue-13",
+    "family": "eigenvalue",
+    "matrix": [
+      [
+        13,
+        2
+      ],
+      [
+        0,
+        15
+      ]
+    ],
+    "eigenvalues": [
+      13,
+      15
+    ]
+  },
+  {
+    "id": "m-conditional-13",
+    "family": "conditional",
+    "sides": 16,
+    "expected": "1/31"
+  },
+  {
+    "id": "m-bayes-13",
+    "family": "bayes",
+    "prior": "3/5",
+    "pa": "1/50",
+    "pb": "2/25",
+    "expected": "8/11"
+  },
+  {
+    "id": "m-binomial-13",
+    "family": "binomial",
+    "n": 15,
+    "p": "2/5",
+    "mean": "6",
+    "variance": "18/5"
+  },
+  {
+    "id": "m-limit-14",
+    "family": "limit",
+    "a": 15,
+    "expected": "1/30"
+  },
+  {
+    "id": "m-derivative-14",
+    "family": "derivative",
+    "n": 6,
+    "b": 3,
+    "c": 14,
+    "point": 3,
+    "expected": "1461"
+  },
+  {
+    "id": "m-integral-14",
+    "family": "integral",
+    "n": 3,
+    "b": 16,
+    "upper": 3,
+    "expected": "369/4"
+  },
+  {
+    "id": "m-parts-14",
+    "family": "parts",
+    "c": 14,
+    "k": 3,
+    "expectedExpression": "(47*exp(6)-(44)*exp(3))/9"
+  },
+  {
+    "id": "m-minimum-14",
+    "family": "minimum",
+    "a": 3,
+    "center": 4,
+    "base": 31
+  },
+  {
+    "id": "m-determinant-14",
+    "family": "determinant",
+    "matrix": [
+      [
+        15,
+        5
+      ],
+      [
+        3,
+        18
+      ]
+    ],
+    "expected": 255
+  },
+  {
+    "id": "m-system-14",
+    "family": "system",
+    "coef": 4,
+    "rhs": 5,
+    "rhs2": 14,
+    "x": 2,
+    "y": 3
+  },
+  {
+    "id": "m-rank-14",
+    "family": "rank",
+    "p": 3,
+    "q": 16,
+    "critical": 48
+  },
+  {
+    "id": "m-eigenvalue-14",
+    "family": "eigenvalue",
+    "matrix": [
+      [
+        14,
+        3
+      ],
+      [
+        0,
+        16
+      ]
+    ],
+    "eigenvalues": [
+      14,
+      16
+    ]
+  },
+  {
+    "id": "m-conditional-14",
+    "family": "conditional",
+    "sides": 17,
+    "expected": "1/33"
+  },
+  {
+    "id": "m-bayes-14",
+    "family": "bayes",
+    "prior": "16/25",
+    "pa": "3/100",
+    "pb": "9/100",
+    "expected": "27/43"
+  },
+  {
+    "id": "m-binomial-14",
+    "family": "binomial",
+    "n": 16,
+    "p": "3/5",
+    "mean": "48/5",
+    "variance": "96/25"
+  },
+  {
+    "id": "m-limit-15",
+    "family": "limit",
+    "a": 16,
+    "expected": "1/32"
+  },
+  {
+    "id": "m-derivative-15",
+    "family": "derivative",
+    "n": 2,
+    "b": 4,
+    "c": 15,
+    "point": 1,
+    "expected": "6"
+  },
+  {
+    "id": "m-integral-15",
+    "family": "integral",
+    "n": 4,
+    "b": 17,
+    "upper": 1,
+    "expected": "87/10"
+  },
+  {
+    "id": "m-parts-15",
+    "family": "parts",
+    "c": 15,
+    "k": 1,
+    "expectedExpression": "(16*exp(2)-(15)*exp(1))/1"
+  },
+  {
+    "id": "m-minimum-15",
+    "family": "minimum",
+    "a": 4,
+    "center": 5,
+    "base": 33
+  },
+  {
+    "id": "m-determinant-15",
+    "family": "determinant",
+    "matrix": [
+      [
+        16,
+        1
+      ],
+      [
+        1,
+        19
+      ]
+    ],
+    "expected": 303
+  },
+  {
+    "id": "m-system-15",
+    "family": "system",
+    "coef": 2,
+    "rhs": 2,
+    "rhs2": 6,
+    "x": -2,
+    "y": 4
+  },
+  {
+    "id": "m-rank-15",
+    "family": "rank",
+    "p": 4,
+    "q": 17,
+    "critical": 68
+  },
+  {
+    "id": "m-eigenvalue-15",
+    "family": "eigenvalue",
+    "matrix": [
+      [
+        15,
+        4
+      ],
+      [
+        0,
+        17
+      ]
+    ],
+    "eigenvalues": [
+      15,
+      17
+    ]
+  },
+  {
+    "id": "m-conditional-15",
+    "family": "conditional",
+    "sides": 18,
+    "expected": "1/35"
+  },
+  {
+    "id": "m-bayes-15",
+    "family": "bayes",
+    "prior": "17/25",
+    "pa": "1/25",
+    "pb": "1/20",
+    "expected": "10/27"
+  },
+  {
+    "id": "m-binomial-15",
+    "family": "binomial",
+    "n": 17,
+    "p": "4/5",
+    "mean": "68/5",
+    "variance": "68/25"
+  },
+  {
+    "id": "m-limit-16",
+    "family": "limit",
+    "a": 17,
+    "expected": "1/34"
+  },
+  {
+    "id": "m-derivative-16",
+    "family": "derivative",
+    "n": 3,
+    "b": 1,
+    "c": 16,
+    "point": 2,
+    "expected": "13"
+  },
+  {
+    "id": "m-integral-16",
+    "family": "integral",
+    "n": 1,
+    "b": 18,
+    "upper": 2,
+    "expected": "38"
+  },
+  {
+    "id": "m-parts-16",
+    "family": "parts",
+    "c": 16,
+    "k": 2,
+    "expectedExpression": "(35*exp(4)-(33)*exp(2))/4"
+  },
+  {
+    "id": "m-minimum-16",
+    "family": "minimum",
+    "a": 1,
+    "center": 6,
+    "base": 35
+  },
+  {
+    "id": "m-determinant-16",
+    "family": "determinant",
+    "matrix": [
+      [
+        17,
+        2
+      ],
+      [
+        2,
+        20
+      ]
+    ],
+    "expected": 336
+  },
+  {
+    "id": "m-system-16",
+    "family": "system",
+    "coef": 3,
+    "rhs": 0,
+    "rhs2": 2,
+    "x": -1,
+    "y": 1
+  },
+  {
+    "id": "m-rank-16",
+    "family": "rank",
+    "p": 1,
+    "q": 18,
+    "critical": 18
+  },
+  {
+    "id": "m-eigenvalue-16",
+    "family": "eigenvalue",
+    "matrix": [
+      [
+        16,
+        1
+      ],
+      [
+        0,
+        18
+      ]
+    ],
+    "eigenvalues": [
+      16,
+      18
+    ]
+  },
+  {
+    "id": "m-conditional-16",
+    "family": "conditional",
+    "sides": 19,
+    "expected": "1/37"
+  },
+  {
+    "id": "m-bayes-16",
+    "family": "bayes",
+    "prior": "18/25",
+    "pa": "1/100",
+    "pb": "3/50",
+    "expected": "7/10"
+  },
+  {
+    "id": "m-binomial-16",
+    "family": "binomial",
+    "n": 18,
+    "p": "1/5",
+    "mean": "18/5",
+    "variance": "72/25"
+  },
+  {
+    "id": "m-limit-17",
+    "family": "limit",
+    "a": 18,
+    "expected": "1/36"
+  },
+  {
+    "id": "m-derivative-17",
+    "family": "derivative",
+    "n": 4,
+    "b": 2,
+    "c": 17,
+    "point": 3,
+    "expected": "110"
+  },
+  {
+    "id": "m-integral-17",
+    "family": "integral",
+    "n": 2,
+    "b": 19,
+    "upper": 3,
+    "expected": "189/2"
+  },
+  {
+    "id": "m-parts-17",
+    "family": "parts",
+    "c": 17,
+    "k": 3,
+    "expectedExpression": "(56*exp(6)-(53)*exp(3))/9"
+  },
+  {
+    "id": "m-minimum-17",
+    "family": "minimum",
+    "a": 2,
+    "center": 7,
+    "base": 37
+  },
+  {
+    "id": "m-determinant-17",
+    "family": "determinant",
+    "matrix": [
+      [
+        18,
+        3
+      ],
+      [
+        3,
+        21
+      ]
+    ],
+    "expected": 369
+  },
+  {
+    "id": "m-system-17",
+    "family": "system",
+    "coef": 4,
+    "rhs": 2,
+    "rhs2": 8,
+    "x": 0,
+    "y": 2
+  },
+  {
+    "id": "m-rank-17",
+    "family": "rank",
+    "p": 2,
+    "q": 19,
+    "critical": 38
+  },
+  {
+    "id": "m-eigenvalue-17",
+    "family": "eigenvalue",
+    "matrix": [
+      [
+        17,
+        2
+      ],
+      [
+        0,
+        19
+      ]
+    ],
+    "eigenvalues": [
+      17,
+      19
+    ]
+  },
+  {
+    "id": "m-conditional-17",
+    "family": "conditional",
+    "sides": 20,
+    "expected": "1/39"
+  },
+  {
+    "id": "m-bayes-17",
+    "family": "bayes",
+    "prior": "19/25",
+    "pa": "1/50",
+    "pb": "7/100",
+    "expected": "21/40"
+  },
+  {
+    "id": "m-binomial-17",
+    "family": "binomial",
+    "n": 19,
+    "p": "2/5",
+    "mean": "38/5",
+    "variance": "114/25"
+  },
+  {
+    "id": "m-limit-18",
+    "family": "limit",
+    "a": 19,
+    "expected": "1/38"
+  },
+  {
+    "id": "m-derivative-18",
+    "family": "derivative",
+    "n": 5,
+    "b": 3,
+    "c": 18,
+    "point": 1,
+    "expected": "8"
+  },
+  {
+    "id": "m-integral-18",
+    "family": "integral",
+    "n": 3,
+    "b": 20,
+    "upper": 1,
+    "expected": "41/4"
+  },
+  {
+    "id": "m-parts-18",
+    "family": "parts",
+    "c": 18,
+    "k": 1,
+    "expectedExpression": "(19*exp(2)-(18)*exp(1))/1"
+  },
+  {
+    "id": "m-minimum-18",
+    "family": "minimum",
+    "a": 3,
+    "center": 8,
+    "base": 39
+  },
+  {
+    "id": "m-determinant-18",
+    "family": "determinant",
+    "matrix": [
+      [
+        19,
+        4
+      ],
+      [
+        1,
+        22
+      ]
+    ],
+    "expected": 414
+  },
+  {
+    "id": "m-system-18",
+    "family": "system",
+    "coef": 2,
+    "rhs": 4,
+    "rhs2": 7,
+    "x": 1,
+    "y": 3
+  },
+  {
+    "id": "m-rank-18",
+    "family": "rank",
+    "p": 3,
+    "q": 20,
+    "critical": 60
+  },
+  {
+    "id": "m-eigenvalue-18",
+    "family": "eigenvalue",
+    "matrix": [
+      [
+        18,
+        3
+      ],
+      [
+        0,
+        20
+      ]
+    ],
+    "eigenvalues": [
+      18,
+      20
+    ]
+  },
+  {
+    "id": "m-conditional-18",
+    "family": "conditional",
+    "sides": 21,
+    "expected": "1/41"
+  },
+  {
+    "id": "m-bayes-18",
+    "family": "bayes",
+    "prior": "4/5",
+    "pa": "3/100",
+    "pb": "2/25",
+    "expected": "2/5"
+  },
+  {
+    "id": "m-binomial-18",
+    "family": "binomial",
+    "n": 20,
+    "p": "3/5",
+    "mean": "12",
+    "variance": "24/5"
+  },
+  {
+    "id": "m-limit-19",
+    "family": "limit",
+    "a": 20,
+    "expected": "1/40"
+  },
+  {
+    "id": "m-derivative-19",
+    "family": "derivative",
+    "n": 6,
+    "b": 4,
+    "c": 19,
+    "point": 2,
+    "expected": "196"
+  },
+  {
+    "id": "m-integral-19",
+    "family": "integral",
+    "n": 4,
+    "b": 21,
+    "upper": 2,
+    "expected": "242/5"
+  },
+  {
+    "id": "m-parts-19",
+    "family": "parts",
+    "c": 19,
+    "k": 2,
+    "expectedExpression": "(41*exp(4)-(39)*exp(2))/4"
+  },
+  {
+    "id": "m-minimum-19",
+    "family": "minimum",
+    "a": 4,
+    "center": 9,
+    "base": 41
+  },
+  {
+    "id": "m-determinant-19",
+    "family": "determinant",
+    "matrix": [
+      [
+        20,
+        5
+      ],
+      [
+        2,
+        23
+      ]
+    ],
+    "expected": 450
+  },
+  {
+    "id": "m-system-19",
+    "family": "system",
+    "coef": 3,
+    "rhs": 6,
+    "rhs2": 14,
+    "x": 2,
+    "y": 4
+  },
+  {
+    "id": "m-rank-19",
+    "family": "rank",
+    "p": 4,
+    "q": 21,
+    "critical": 84
+  },
+  {
+    "id": "m-eigenvalue-19",
+    "family": "eigenvalue",
+    "matrix": [
+      [
+        19,
+        4
+      ],
+      [
+        0,
+        21
+      ]
+    ],
+    "eigenvalues": [
+      19,
+      21
+    ]
+  },
+  {
+    "id": "m-conditional-19",
+    "family": "conditional",
+    "sides": 22,
+    "expected": "1/43"
+  },
+  {
+    "id": "m-bayes-19",
+    "family": "bayes",
+    "prior": "21/25",
+    "pa": "1/25",
+    "pb": "9/100",
+    "expected": "3/10"
+  },
+  {
+    "id": "m-binomial-19",
+    "family": "binomial",
+    "n": 21,
+    "p": "4/5",
+    "mean": "84/5",
+    "variance": "84/25"
+  },
+  {
+    "id": "m-limit-20",
+    "family": "limit",
+    "a": 21,
+    "expected": "1/42"
+  },
+  {
+    "id": "m-derivative-20",
+    "family": "derivative",
+    "n": 2,
+    "b": 1,
+    "c": 20,
+    "point": 3,
+    "expected": "7"
+  },
+  {
+    "id": "m-integral-20",
+    "family": "integral",
+    "n": 1,
+    "b": 22,
+    "upper": 3,
+    "expected": "207/2"
+  },
+  {
+    "id": "m-parts-20",
+    "family": "parts",
+    "c": 20,
+    "k": 3,
+    "expectedExpression": "(65*exp(6)-(62)*exp(3))/9"
+  },
+  {
+    "id": "m-minimum-20",
+    "family": "minimum",
+    "a": 1,
+    "center": 10,
+    "base": 43
+  },
+  {
+    "id": "m-determinant-20",
+    "family": "determinant",
+    "matrix": [
+      [
+        21,
+        1
+      ],
+      [
+        3,
+        24
+      ]
+    ],
+    "expected": 501
+  },
+  {
+    "id": "m-system-20",
+    "family": "system",
+    "coef": 4,
+    "rhs": -1,
+    "rhs2": 2,
+    "x": -2,
+    "y": 1
+  },
+  {
+    "id": "m-rank-20",
+    "family": "rank",
+    "p": 1,
+    "q": 22,
+    "critical": 22
+  },
+  {
+    "id": "m-eigenvalue-20",
+    "family": "eigenvalue",
+    "matrix": [
+      [
+        20,
+        1
+      ],
+      [
+        0,
+        22
+      ]
+    ],
+    "eigenvalues": [
+      20,
+      22
+    ]
+  },
+  {
+    "id": "m-conditional-20",
+    "family": "conditional",
+    "sides": 23,
+    "expected": "1/45"
+  },
+  {
+    "id": "m-bayes-20",
+    "family": "bayes",
+    "prior": "22/25",
+    "pa": "1/100",
+    "pb": "1/20",
+    "expected": "15/37"
+  },
+  {
+    "id": "m-binomial-20",
+    "family": "binomial",
+    "n": 22,
+    "p": "1/5",
+    "mean": "22/5",
+    "variance": "88/25"
+  }
+]
