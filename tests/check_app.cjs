@@ -1,6 +1,6 @@
 const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
 const path=require('node:path');process.chdir(path.resolve(__dirname,'..'));
-const source=['dist/data.js','dist/bank.js','dist/app.js'].map(p=>fs.readFileSync(p,'utf8')).join('\n');
+const source=['dist/data.js','dist/bank.js','dist/math-checks.js','dist/diagnostics.js','dist/diagnosis-ui.js','dist/app.js'].map(p=>fs.readFileSync(p,'utf8')).join('\n');
 const nodes=new Map(),handlers={};
 const node=sel=>{if(!nodes.has(sel))nodes.set(sel,{innerHTML:'',textContent:'',classList:{toggle(){},add(){},remove(){}},insertAdjacentHTML(){}});return nodes.get(sel);};
 const storage=new Map();

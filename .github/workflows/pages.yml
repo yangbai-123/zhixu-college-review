@@ -23,6 +23,7 @@ jobs:
           python-version: '3.12'
       - run: python scripts/build_bank.py
       - run: node tests/check_app.cjs
+      - run: node tests/check_diagnostics.cjs
       - run: python -m pip install -r requirements-dev.txt
       - run: python tests/check_math.py
       - uses: actions/configure-pages@v5
