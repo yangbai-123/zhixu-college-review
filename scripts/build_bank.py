@@ -4,6 +4,7 @@ import re
 from pathlib import Path
 from fractions import Fraction as F
 from math import comb
+from hashlib import sha256
 from collections import Counter
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -234,4 +235,11 @@ summary={'newEnglish':len(english),'newMathVariants':len(maths),'vocabularyConce
          'newMathFamilies':len({m['family'] for m in maths}),'mathBySubject':dict(Counter(m['category'] for m in maths)),
          'englishTotal':len(english)+12,'mathTotal':len(maths)+3,'total':len(english)+len(maths)+15}
 (ROOT/'content/bank-summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n')
+# Content-address each static reference so an old cached app cannot run with a new page.
+index=ROOT/'dist/index.html'
+def asset_version(match):
+    attr,name=match.group(1),match.group(2)
+    digest=sha256((ROOT/'dist'/name).read_bytes()).hexdigest()[:12]
+    return f'{attr}="{name}?v={digest}"'
+index.write_text(re.sub(r'(src|href)="([A-Za-z0-9-]+\.(?:js|css))(?:\?v=[^"]*)?"',asset_version,index.read_text()))
 print(json.dumps(summary,ensure_ascii=False))
