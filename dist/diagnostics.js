@@ -1,7 +1,7 @@
 /* Rule-based learning evidence. No predictive score or psychometric calibration. */
 const Knowledge = (() => {
   const DAY = 86400000;
-  const allQuestions = [...QUESTIONS, ...MATH_CHECKS];
+  const allQuestions = [...QUESTIONS, ...MATH_CHECKS, ...PROGRAM_CHECKS];
   const byId = new Map(allQuestions.map(q => [q.id, q]));
   const points = new Map();
   const mapping = new Map();
@@ -46,6 +46,7 @@ const Knowledge = (() => {
     register(q.level+':'+area+':'+label,label,q.level,area,q.id);
   }
   for(const q of MATH_CHECKS)register('数学:'+q.family,q.topic,'数学',q.category,q.id);
+  for(const q of PROGRAM_CHECKS)register('编程:'+q.lessonId,q.topic,q.level,q.area,q.id);
   // These abilities have no objective items in this release. They remain unassessed.
   for(const scope of ['CET-4','CET-6'])for(const label of ['听力理解','写作表达','段落翻译']){
     register(scope+':人工评估:'+label,label,scope,'待专项评估');

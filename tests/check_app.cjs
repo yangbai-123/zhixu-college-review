@@ -1,6 +1,6 @@
 const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
 const path=require('node:path');process.chdir(path.resolve(__dirname,'..'));
-const source=['dist/data.js','dist/bank.js','dist/math-checks.js','dist/diagnostics.js','dist/diagnosis-ui.js','dist/app.js'].map(p=>fs.readFileSync(p,'utf8')).join('\n');
+const source=['dist/data.js','dist/bank.js','dist/math-checks.js','dist/programming-data.js','dist/diagnostics.js','dist/diagnosis-ui.js','dist/programming-ui.js','dist/app.js'].map(p=>fs.readFileSync(p,'utf8')).join('\n');
 const nodes=new Map(),handlers={};
 const node=sel=>{if(!nodes.has(sel))nodes.set(sel,{innerHTML:'',textContent:'',classList:{toggle(){},add(){},remove(){}},insertAdjacentHTML(){}});return nodes.get(sel);};
 const storage=new Map();
@@ -51,5 +51,26 @@ run("start('全部')");assert.ok(run("session.ids.every(id=>Knowledge.byId.get(i
 click({action:'subject-group',value:'数学'});run("go('home')");
 assert.ok(node('#content').innerHTML.includes('选择线性代数'));assert.ok(!node('#content').innerHTML.includes('选择大学英语四级'));
 const previous=run('state.course');click({action:'select-course',course:'programming'});
-assert.equal(run('page'),'programming');assert.equal(run('state.course'),previous);
+assert.equal(run('page'),'programming-plan');assert.equal(run('state.course'),previous);
 console.log('PASS: subject routing, clean filters, persistent preference, scoped diagnostics, CET-6 deck, course groups, planned-module handling');
+assert.equal(run('PROGRAMMING.lessons.length'),24);assert.equal(run('PROGRAM_CHECKS.length'),72);
+assert.equal(run('new Set(PROGRAM_CHECKS.map(q=>q.id)).size'),72);
+assert.equal(run("[...Knowledge.points.values()].filter(p=>['C','C++'].includes(p.scope)).length"),24);
+for(const lang of ['C','C++']){
+ click({action:'select-course',course:lang});assert.equal(run('page'),'programming');assert.equal(run('progLanguage'),lang);assert.equal(run('filteredProgramLessons().length'),12);
+ click({action:'program-diagnosis'});assert.equal(run('diagnosisScope'),lang);assert.equal(run('scopeKnowledge().length'),12);
+ run(`selectCourse('${lang}');progArea='标准库与资源';progQuery='stale';`);click({action:'select-course',course:lang});assert.equal(run('progArea'),'全部');assert.equal(run('progQuery'),'');
+ click({action:'program-test'});assert.ok(run(`session.ids.every(id=>Knowledge.byId.get(id).level==='${lang}')`));assert.equal(run('session.knowledgeScope'),lang);
+ click({action:'quiz-return'});assert.equal(run('page'),'programming');
+}
+click({action:'program-lesson',id:'c-pointer'});assert.equal(run('page'),'program-lesson');assert.equal(run('progLanguage'),'C');
+assert.ok(node('#content').innerHTML.includes('&lt;stdio.h&gt;'));assert.ok(node('#content').innerHTML.includes('examples/c-pointer.c'));
+run(`state.programNotes={'c-pointer':'</textarea><script>bad</script>'};render();`);assert.ok(!node('#content').innerHTML.includes('<script>bad'));
+click({action:'program-test',id:'c-pointer'});assert.equal(run('session.ids.length'),3);assert.ok(run("session.ids.every(id=>Knowledge.byId.get(id).lessonId==='c-pointer')"));
+run('choice=(Knowledge.byId.get(session.ids[0]).answer+1)%4;submitted=false');click({action:'submit'});
+assert.equal(run("Knowledge.analyze(state.attempts).find(p=>p.id==='编程:c-pointer').status"),'weak');assert.ok(run("wrongs().some(q=>q.lessonId==='c-pointer')"));
+assert.ok(node('#content').innerHTML.includes('复习相关知识点与例题'));
+click({action:'quiz-return'});assert.equal(run('page'),'program-lesson');
+run("progLanguage='C++';progQuery='RAII';progArea='全部'");assert.equal(run('filteredProgramLessons().length'),1);
+for(const q of run('PROGRAM_CHECKS')){assert.equal(new Set(q.options).size,4);assert.ok(q.explanation);assert.ok(q.options[q.answer]);}
+console.log('PASS: C/C++ routing, 24 concepts, 72 self-tests, scoped diagnosis, source downloads, notes escaping, wrong-answer evidence and lesson remediation');

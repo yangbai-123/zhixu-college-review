@@ -1,0 +1,1732 @@
+{
+  "version": 1,
+  "reviewedAt": "2026-12-05",
+  "notice": "经典题型原创讲解与实现，不宣称历年真题或考点频率。按题设输入契约在Linux x86_64编译测试，尚未经独立教师审稿。网页不执行用户代码。",
+  "sources": [
+    {
+      "id": "C11",
+      "title": "WG14 N1570：C11 委员会草案",
+      "url": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf"
+    },
+    {
+      "id": "CPP17",
+      "title": "WG21 N4659：C++17 工作草案",
+      "url": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2017/n4659.pdf"
+    },
+    {
+      "id": "CORE",
+      "title": "C++ Core Guidelines：设计建议（非语言标准）",
+      "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "c-types",
+      "language": "C",
+      "standard": "C11",
+      "area": "语法与控制",
+      "title": "整数除法与类型转换",
+      "summary": "先确定运算时的类型，再看赋值目标类型。",
+      "rules": [
+        "先确定运算时的类型，再看赋值目标类型。",
+        "两个整数相除，小数部分向零截断；结果再转浮点数不能恢复小数。",
+        "除法前将一个操作数转为 double，可执行浮点除法；有符号溢出不能依赖回绕。"
+      ],
+      "pitfall": "不要把 double x=a/b 误认为浮点除法；除数必须非零。",
+      "task": "输入 a、b（绝对值≤1000，b≠0），输出整数商与保留两位小数的浮点商。",
+      "steps": [
+        "检查输入。",
+        "分别计算 a/b 与 (double)a/b。",
+        "按对应类型输出。"
+      ],
+      "complexity": "时间和额外空间 O(1)。",
+      "code": "#include <stdio.h>\nint main(void) {\n    int a, b;\n    if (scanf(\"%d%d\", &a, &b) != 2 || a < -1000 || a > 1000 || b < -1000 || b > 1000 || b == 0) return 1;\n    printf(\"%d %.2f\\n\", a / b, (double)a / b);\n    return 0;\n}\n",
+      "cases": [
+        {
+          "input": "7 2\n",
+          "output": "3 3.50\n"
+        },
+        {
+          "input": "-7 2\n",
+          "output": "-3 -3.50\n"
+        },
+        {
+          "input": "0 3\n",
+          "output": "0 0.00\n"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "double x=7/2; 之后 x 为？",
+          "options": [
+            "3.0",
+            "3.5",
+            "4.0",
+            "编译失败"
+          ],
+          "answer": 0,
+          "explanation": "先整数除法得到3，再转为 double。"
+        },
+        {
+          "prompt": "(double)7/2 的值为？",
+          "options": [
+            "3",
+            "3.5",
+            "2",
+            "未定义"
+          ],
+          "answer": 1,
+          "explanation": "转换发生在除法之前，执行浮点除法。"
+        },
+        {
+          "prompt": "C11 中 -7/2 的整数结果为？",
+          "options": [
+            "-4",
+            "4",
+            "-3",
+            "不确定"
+          ],
+          "answer": 2,
+          "explanation": "整数除法向零截断。"
+        }
+      ],
+      "reference": "C11 §6.5.5、§6.3.1.8"
+    },
+    {
+      "id": "c-gcd",
+      "language": "C",
+      "standard": "C11",
+      "area": "语法与控制",
+      "title": "循环与欧几里得算法",
+      "summary": "用循环不变量理解最大公约数。",
+      "rules": [
+        "用循环不变量理解最大公约数。",
+        "非负整数满足 gcd(a,b)=gcd(b,a%b)，前提是 b≠0。",
+        "每步让第二个数缩小；本例约定 gcd(0,0)=0。"
+      ],
+      "pitfall": "先判断 b 非零再计算取模；负数需另行约定。",
+      "task": "输入非负 a、b（均≤1000000），输出最大公约数；0、0 输出0。",
+      "steps": [
+        "算 r=a%b。",
+        "状态更新为 a=b、b=r。",
+        "b 为0时输出 a。"
+      ],
+      "complexity": "时间 O(log(max(a,b)+1))，额外空间 O(1)。",
+      "code": "#include <stdio.h>\nint main(void) {\n    unsigned a, b;\n    if (scanf(\"%u%u\", &a, &b) != 2 || a > 1000000U || b > 1000000U) return 1;\n    while (b != 0U) { unsigned r = a % b; a = b; b = r; }\n    printf(\"%u\\n\", a);\n    return 0;\n}\n",
+      "cases": [
+        {
+          "input": "48 18\n",
+          "output": "6\n"
+        },
+        {
+          "input": "0 15\n",
+          "output": "15\n"
+        },
+        {
+          "input": "0 0\n",
+          "output": "0\n"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "gcd(48,18) 为？",
+          "options": [
+            "3",
+            "6",
+            "12",
+            "18"
+          ],
+          "answer": 1,
+          "explanation": "余数依次为12、6、0。"
+        },
+        {
+          "prompt": "while(b!=0) 内为何可计算 a%b？",
+          "options": [
+            "任何除数都合法",
+            "余数总为1",
+            "条件排除了零除数",
+            "a 一定大于 b"
+          ],
+          "answer": 2,
+          "explanation": "进入循环体时 b 非零。"
+        },
+        {
+          "prompt": "如何保存旧余数？",
+          "options": [
+            "先 r=a%b，再 a=b、b=r",
+            "先 a=b，再 b=a%b",
+            "直接令 b=0",
+            "只令 a=a%b"
+          ],
+          "answer": 0,
+          "explanation": "先保存余数，避免覆盖旧状态。"
+        }
+      ],
+      "reference": "C11 §6.8.5、§6.5.5"
+    },
+    {
+      "id": "c-reverse",
+      "language": "C",
+      "standard": "C11",
+      "area": "数组与指针",
+      "title": "数组与双指针逆序",
+      "summary": "只交换对称位置，不越过有效下标。",
+      "rules": [
+        "只交换对称位置，不越过有效下标。",
+        "长度 n 的数组有效下标为0至n-1。",
+        "数组形参会调整为指针，不能用 sizeof 形参求原数组长度。"
+      ],
+      "pitfall": "长度为零时不要提前计算无符号 n-1；本例循环体不会在 n=0 时执行。",
+      "task": "输入 n（0至100）与 n 个绝对值≤10000的整数，原地逆序输出。",
+      "steps": [
+        "保留长度。",
+        "交换 i 与 n-1-i，只处理 i<n/2。",
+        "按空格分隔输出。"
+      ],
+      "complexity": "时间 O(n)，逆序操作额外空间 O(1)。",
+      "code": "#include <stdio.h>\nint main(void) {\n    int n, a[100];\n    if (scanf(\"%d\", &n) != 1 || n < 0 || n > 100) return 1;\n    for (int i = 0; i < n; ++i) if (scanf(\"%d\", &a[i]) != 1 || a[i] < -10000 || a[i] > 10000) return 1;\n    for (int i = 0; i < n / 2; ++i) { int t = a[i]; a[i] = a[n-1-i]; a[n-1-i] = t; }\n    for (int i = 0; i < n; ++i) printf(\"%s%d\", i ? \" \" : \"\", a[i]);\n    putchar('\\n'); return 0;\n}\n",
+      "cases": [
+        {
+          "input": "4 1 2 3 4\n",
+          "output": "4 3 2 1\n"
+        },
+        {
+          "input": "1 9\n",
+          "output": "9\n"
+        },
+        {
+          "input": "0\n",
+          "output": "\n"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "长度为5的数组最后有效下标为？",
+          "options": [
+            "5",
+            "6",
+            "4",
+            "由首元素决定"
+          ],
+          "answer": 2,
+          "explanation": "从0开始，最后下标为n-1。"
+        },
+        {
+          "prompt": "逆序长度为5的数组，需交换几对？",
+          "options": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "answer": 0,
+          "explanation": "交换(0,4)、(1,3)，中间不动。"
+        },
+        {
+          "prompt": "void f(int a[]) 中 sizeof(a) 表示？",
+          "options": [
+            "原数组字节数",
+            "指针类型大小",
+            "元素个数",
+            "必定编译失败"
+          ],
+          "answer": 1,
+          "explanation": "数组形参调整为指针，需另传长度。"
+        }
+      ],
+      "reference": "C11 §6.7.6.3、§6.5.2.1"
+    },
+    {
+      "id": "c-search",
+      "language": "C",
+      "standard": "C11",
+      "area": "数组与指针",
+      "title": "有序数组二分查找",
+      "summary": "用半开区间寻找第一个不小于目标的位置。",
+      "rules": [
+        "用半开区间寻找第一个不小于目标的位置。",
+        "输入必须非递减有序，允许重复值。",
+        "初始 [l,r)=[0,n)，中点用 l+(r-l)/2。"
+      ],
+      "pitfall": "二分不能直接套用到未排序数组；重复值需明确返回哪个位置。",
+      "task": "输入 n、目标 x 及 n 个非递减整数（0≤n≤100，数值绝对值≤10000），输出 x 第一次出现的零基下标，不存在输出-1。",
+      "steps": [
+        "定位第一个 a[m]≥x 的位置。",
+        "a[m]<x 时排除左半区。",
+        "检查 l<n 且 a[l]==x。"
+      ],
+      "complexity": "不计输入，时间 O(log(n+1))，额外空间 O(1)。",
+      "code": "#include <stdio.h>\nint main(void) {\n    int n, x, a[100];\n    if (scanf(\"%d%d\", &n, &x) != 2 || n < 0 || n > 100 || x < -10000 || x > 10000) return 1;\n    for (int i = 0; i < n; ++i) {\n        if (scanf(\"%d\", &a[i]) != 1 || a[i] < -10000 || a[i] > 10000) return 1;\n        if (i > 0 && a[i] < a[i-1]) return 1;\n    }\n    int l = 0, r = n;\n    while (l < r) { int m = l + (r-l)/2; if (a[m] < x) l = m+1; else r = m; }\n    printf(\"%d\\n\", l < n && a[l] == x ? l : -1);\n    return 0;\n}\n",
+      "cases": [
+        {
+          "input": "5 2 1 2 2 3 7\n",
+          "output": "1\n"
+        },
+        {
+          "input": "3 4 1 2 3\n",
+          "output": "-1\n"
+        },
+        {
+          "input": "0 1\n",
+          "output": "-1\n"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "本例二分要求输入？",
+          "options": [
+            "互不相同",
+            "非递减有序",
+            "降序",
+            "长度为2的幂"
+          ],
+          "answer": 1,
+          "explanation": "本例依赖非递减顺序，允许重复。"
+        },
+        {
+          "prompt": "[1,2,2,5] 查找2返回？",
+          "options": [
+            "0",
+            "2",
+            "3",
+            "1"
+          ],
+          "answer": 3,
+          "explanation": "本例找第一次出现，下标1。"
+        },
+        {
+          "prompt": "退出后先判断 l<n 的原因是？",
+          "options": [
+            "防止越界访问",
+            "提高浮点精度",
+            "防止空字符串",
+            "保证偶数长度"
+          ],
+          "answer": 0,
+          "explanation": "目标比所有元素大时 l==n，不能访问 a[n]。"
+        }
+      ],
+      "reference": "C11 §6.5.2.1；原创教学算法"
+    },
+    {
+      "id": "c-string",
+      "language": "C",
+      "standard": "C11",
+      "area": "数组与指针",
+      "title": "字符串与回文判断",
+      "summary": "区分字符数组容量、字符数与终止空字符。",
+      "rules": [
+        "区分字符数组容量、字符数与终止空字符。",
+        "字符串以空字符 \\0 终止，容量需包含它。",
+        "%100s 最多读取100个非空白字符，数组至少101字节。"
+      ],
+      "pitfall": "不能对未终止的任意字符数组调用 strlen；%s 不读取整行空白。",
+      "task": "输入一个1至100个ASCII字符组成、无空白的词，判断是否回文，区分大小写，输出 YES 或 NO。",
+      "steps": [
+        "限宽读入。",
+        "用 strlen 求长度并比较两端。",
+        "一对不同即判错。"
+      ],
+      "complexity": "时间 O(n)，额外空间 O(1)。",
+      "code": "#include <stdio.h>\n#include <string.h>\nint main(void) {\n    char s[101];\n    if (scanf(\"%100s\", s) != 1) return 1;\n    size_t n = strlen(s); int ok = 1;\n    for (size_t i = 0; i < n/2; ++i) if (s[i] != s[n-1-i]) { ok = 0; break; }\n    puts(ok ? \"YES\" : \"NO\"); return 0;\n}\n",
+      "cases": [
+        {
+          "input": "level\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "Abba\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "x\n",
+          "output": "YES\n"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "存储 \"cat\" 含终止字符至少需几个 char？",
+          "options": [
+            "3",
+            "2",
+            "4",
+            "1"
+          ],
+          "answer": 2,
+          "explanation": "3个可见字符加1个终止空字符。"
+        },
+        {
+          "prompt": "char s[101] 限制最多读100个非空白字符的格式是？",
+          "options": [
+            "%100s",
+            "%101s",
+            "%d",
+            "%s 无需限制"
+          ],
+          "answer": 0,
+          "explanation": "宽度不包含额外终止符，容量需宽度加1。"
+        },
+        {
+          "prompt": "strlen(\"abc\") 为？",
+          "options": [
+            "4",
+            "3",
+            "2",
+            "取决于 int 大小"
+          ],
+          "answer": 1,
+          "explanation": "不计终止空字符。"
+        }
+      ],
+      "reference": "C11 §7.21.6.2、§7.24.6.3"
+    },
+    {
+      "id": "c-pointer",
+      "language": "C",
+      "standard": "C11",
+      "area": "数组与指针",
+      "title": "指针参数与交换变量",
+      "summary": "C 按值传参，通过地址修改调用者对象。",
+      "rules": [
+        "C 按值传参，通过地址修改调用者对象。",
+        "指针参数复制的是地址值，解引用可访问有效对象。",
+        "非空指针不保证有效，还需对象存活且允许访问。"
+      ],
+      "pitfall": "只交换形参指针不会交换调用者整数；不能返回局部自动变量地址后继续使用。",
+      "task": "输入两个绝对值≤10000的整数，用 swap(int*,int*) 交换并输出。",
+      "steps": [
+        "保存 *a。",
+        "写入 *a 和 *b。",
+        "调用传 &x、&y。"
+      ],
+      "complexity": "时间与额外空间 O(1)。",
+      "code": "#include <stdio.h>\nstatic void swap(int *a, int *b) { int t = *a; *a = *b; *b = t; }\nint main(void) {\n    int x, y;\n    if (scanf(\"%d%d\", &x, &y) != 2 || x < -10000 || x > 10000 || y < -10000 || y > 10000) return 1;\n    swap(&x, &y); printf(\"%d %d\\n\", x, y); return 0;\n}\n",
+      "cases": [
+        {
+          "input": "3 8\n",
+          "output": "8 3\n"
+        },
+        {
+          "input": "-2 0\n",
+          "output": "0 -2\n"
+        },
+        {
+          "input": "7 7\n",
+          "output": "7 7\n"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "void f(int*) 要修改调用者 int x，应调用？",
+          "options": [
+            "f(x)",
+            "f(*x)",
+            "f(&x)",
+            "f(NULL)"
+          ],
+          "answer": 2,
+          "explanation": "&x 提供有效对象地址。"
+        },
+        {
+          "prompt": "C 中 int* 形参如何传递？",
+          "options": [
+            "指针值按值复制",
+            "自动按引用",
+            "整数组深复制",
+            "取决于变量名"
+          ],
+          "answer": 0,
+          "explanation": "C 参数按值传递，复制地址仍可间接访问原对象。"
+        },
+        {
+          "prompt": "返回局部自动变量地址后使用它的问题是？",
+          "options": [
+            "只是慢",
+            "对象生存期已结束，访问无效",
+            "自动延长生存期",
+            "一定得到0"
+          ],
+          "answer": 1,
+          "explanation": "局部对象结束生存期后不能再经该地址访问。"
+        }
+      ],
+      "reference": "C11 §6.5.2.2、§6.2.4"
+    },
+    {
+      "id": "c-recursion",
+      "language": "C",
+      "standard": "C11",
+      "area": "函数与数据组织",
+      "title": "递归阶乘与边界",
+      "summary": "递归必须终止，数值范围也必须受控。",
+      "rules": [
+        "递归必须终止，数值范围也必须受控。",
+        "0!=1，基例 n≤1，其余递归 n-1。",
+        "本例 unsigned long long、n≤20，20! 在标准保证的最小范围内。"
+      ],
+      "pitfall": "递归终止不代表结果不溢出；21! 不在本例范围内。",
+      "task": "输入0至20整数 n，递归输出 n!。",
+      "steps": [
+        "检查范围。",
+        "基例返回1。",
+        "其余返回 n*fact(n-1)。"
+      ],
+      "complexity": "时间 O(n)，递归栈 O(n)。",
+      "code": "#include <stdio.h>\nstatic unsigned long long fact(unsigned n) { return n <= 1U ? 1ULL : n * fact(n-1U); }\nint main(void) {\n    unsigned n;\n    if (scanf(\"%u\", &n) != 1 || n > 20U) return 1;\n    printf(\"%llu\\n\", fact(n)); return 0;\n}\n",
+      "cases": [
+        {
+          "input": "0\n",
+          "output": "1\n"
+        },
+        {
+          "input": "5\n",
+          "output": "120\n"
+        },
+        {
+          "input": "20\n",
+          "output": "2432902008176640000\n"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "阶乘 fact(0) 应返回？",
+          "options": [
+            "0",
+            "1",
+            "-1",
+            "继续递归"
+          ],
+          "answer": 1,
+          "explanation": "0! 定义为1，也是终止基例。"
+        },
+        {
+          "prompt": "递归终止需要？",
+          "options": [
+            "只用全局变量",
+            "浮点参数",
+            "可达基例且参数向基例推进",
+            "取消范围检查"
+          ],
+          "answer": 2,
+          "explanation": "基例和递归进展缺一不可。"
+        },
+        {
+          "prompt": "该递归阶乘额外空间为？",
+          "options": [
+            "O(n) 栈",
+            "必然优化为 O(1)",
+            "O(n²)",
+            "O(log n)"
+          ],
+          "answer": 0,
+          "explanation": "各层保留乘法上下文，不能假定尾递归优化。"
+        }
+      ],
+      "reference": "C11 §6.5.2.2、§5.2.4.2.1"
+    },
+    {
+      "id": "c-struct",
+      "language": "C",
+      "standard": "C11",
+      "area": "函数与数据组织",
+      "title": "结构体与最优记录",
+      "summary": "用结构体组织记录，明确主条件与平局规则。",
+      "rules": [
+        "用结构体组织记录，明确主条件与平局规则。",
+        "struct 聚合相关字段，指针成员访问用 ->。",
+        "本例高分优先，同分编号小优先。"
+      ],
+      "pitfall": "不要用结构体 == 比较所有成员；不要把填充字节比较当成语义比较。",
+      "task": "输入 n（1至100），再输入 n 对编号、分数（编号0至10000，分数0至100）。输出最高分记录，同分选最小编号。",
+      "steps": [
+        "第一条作为最佳。",
+        "先比分数，再处理同分编号。",
+        "输出最佳。"
+      ],
+      "complexity": "时间 O(n)，额外空间 O(1)。",
+      "code": "#include <stdio.h>\nstruct Student { int id, score; };\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1 || n < 1 || n > 100) return 1;\n    struct Student best = {0, 0};\n    for (int i = 0; i < n; ++i) {\n        struct Student s;\n        if (scanf(\"%d%d\", &s.id, &s.score) != 2 || s.id < 0 || s.id > 10000 || s.score < 0 || s.score > 100) return 1;\n        if (i == 0 || s.score > best.score || (s.score == best.score && s.id < best.id)) best = s;\n    }\n    printf(\"%d %d\\n\", best.id, best.score); return 0;\n}\n",
+      "cases": [
+        {
+          "input": "3 3 90 1 90 2 80\n",
+          "output": "1 90\n"
+        },
+        {
+          "input": "1 8 0\n",
+          "output": "8 0\n"
+        },
+        {
+          "input": "2 2 50 7 99\n",
+          "output": "7 99\n"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Student* p 指向有效结构体，访问 score 用？",
+          "options": [
+            "p.score",
+            "p->score",
+            "*p.score",
+            "score(p) 必然正确"
+          ],
+          "answer": 1,
+          "explanation": "p->score 等价于 (*p).score。"
+        },
+        {
+          "prompt": "本例何时用编号决定最佳记录？",
+          "options": [
+            "总只看编号",
+            "分数较低时",
+            "分数相等时",
+            "永不看编号"
+          ],
+          "answer": 2,
+          "explanation": "编号只用于同分规则。"
+        },
+        {
+          "prompt": "同类型结构体赋值 best=s 是否合法？",
+          "options": [
+            "合法，复制结构体值",
+            "必须逐字节 memcpy",
+            "只能赋值一个成员",
+            "必须改联合体"
+          ],
+          "answer": 0,
+          "explanation": "兼容结构体类型可以赋值。"
+        }
+      ],
+      "reference": "C11 §6.7.2.1、§6.5.16.1"
+    },
+    {
+      "id": "c-memory",
+      "language": "C",
+      "standard": "C11",
+      "area": "资源与算法",
+      "title": "动态内存与求和",
+      "summary": "分配、检查、使用和释放形成完整路径。",
+      "rules": [
+        "分配、检查、使用和释放形成完整路径。",
+        "malloc 不初始化内容，返回 NULL 表示失败。",
+        "使用 n*sizeof *a 指定元素存储，free 后不得访问。"
+      ],
+      "pitfall": "不要把指针大小当成元素大小；成功分配只释放一次，长度0单独处理。",
+      "task": "输入 n（0至100）和 n 个绝对值≤10000的整数，动态分配数组后求和。",
+      "steps": [
+        "处理空数组。",
+        "分配并检查，读取数据。",
+        "long long 累加；所有退出路径释放资源。"
+      ],
+      "complexity": "时间 O(n)，动态存储 O(n)。",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1 || n < 0 || n > 100) return 1;\n    if (n == 0) { puts(\"0\"); return 0; }\n    int *a = malloc((size_t)n * sizeof *a);\n    if (a == NULL) return 1;\n    long long sum = 0;\n    for (int i = 0; i < n; ++i) {\n        if (scanf(\"%d\", &a[i]) != 1 || a[i] < -10000 || a[i] > 10000) { free(a); return 1; }\n        sum += a[i];\n    }\n    printf(\"%lld\\n\", sum); free(a); return 0;\n}\n",
+      "cases": [
+        {
+          "input": "3 4 -1 5\n",
+          "output": "8\n"
+        },
+        {
+          "input": "0\n",
+          "output": "0\n"
+        },
+        {
+          "input": "2 -2 -3\n",
+          "output": "-5\n"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "malloc 成功后 int 元素初值为？",
+          "options": [
+            "全0",
+            "全1",
+            "未初始化，不能当已知值读取",
+            "自动等于下标"
+          ],
+          "answer": 2,
+          "explanation": "malloc 不初始化内容，要先写入。"
+        },
+        {
+          "prompt": "int* a 分配 n 个元素，大小推荐？",
+          "options": [
+            "n*sizeof *a",
+            "sizeof a",
+            "n字节总是够",
+            "sizeof(int*)个元素"
+          ],
+          "answer": 0,
+          "explanation": "大小随元素类型，不是指针类型。"
+        },
+        {
+          "prompt": "free(a) 后访问 a[0] 如何？",
+          "options": [
+            "保证旧值",
+            "只读永远合法",
+            "自动重分配",
+            "访问已释放对象，行为未定义"
+          ],
+          "answer": 3,
+          "explanation": "旧地址存在不代表对象仍可访问。"
+        }
+      ],
+      "reference": "C11 §7.22.3"
+    },
+    {
+      "id": "c-file",
+      "language": "C",
+      "standard": "C11",
+      "area": "资源与算法",
+      "title": "文件流读写与状态检查",
+      "summary": "用输入函数返回值判断每次读取是否成功。",
+      "rules": [
+        "用输入函数返回值判断每次读取是否成功。",
+        "文件操作可能失败，应检查返回值。",
+        "临时更新流写后刷新，再用 fseek 定位到开头。"
+      ],
+      "pitfall": "不要用 while(!feof(fp)) 代替读取结果检查；关闭流后不可继续使用。",
+      "task": "无标准输入：创建临时文件写入10、20、30，读回求和，成功输出60。",
+      "steps": [
+        "创建并检查临时流。",
+        "写入、fflush、fseek。",
+        "按 fscanf 返回值求和，检查结束原因并关闭。"
+      ],
+      "complexity": "时间 O(n)，本例 n=3；除文件外额外空间 O(1)。",
+      "code": "#include <stdio.h>\nint main(void) {\n    FILE *fp = tmpfile();\n    if (fp == NULL) return 1;\n    if (fprintf(fp, \"10 20 30\\n\") < 0 || fflush(fp) != 0 || fseek(fp, 0L, SEEK_SET) != 0) { fclose(fp); return 1; }\n    int x, rc, sum = 0;\n    while ((rc = fscanf(fp, \"%d\", &x)) == 1) sum += x;\n    if (rc != EOF || ferror(fp)) { fclose(fp); return 1; }\n    if (fclose(fp) != 0) return 1;\n    printf(\"%d\\n\", sum); return 0;\n}\n",
+      "cases": [
+        {
+          "input": "",
+          "output": "60\n"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "正确控制逐个读入整数的循环条件是？",
+          "options": [
+            "!feof(fp)",
+            "fscanf(fp,\"%d\",&x)==1",
+            "fp!=NULL 永久循环",
+            "x!=0"
+          ],
+          "answer": 1,
+          "explanation": "返回1表示成功赋值一个整数。"
+        },
+        {
+          "prompt": "tmpfile 返回 NULL 后应？",
+          "options": [
+            "立即 fprintf",
+            "解引用",
+            "处理失败，不能使用该流",
+            "当作标准输入"
+          ],
+          "answer": 2,
+          "explanation": "没有获得有效文件流。"
+        },
+        {
+          "prompt": "fclose 成功后能继续用旧 FILE* 读原流吗？",
+          "options": [
+            "不能，流已关闭",
+            "可以无限次",
+            "仅能读",
+            "会自动重开"
+          ],
+          "answer": 0,
+          "explanation": "关闭后不得继续操作原流。"
+        }
+      ],
+      "reference": "C11 §7.21.3、§7.21.5、§7.21.6.2"
+    },
+    {
+      "id": "c-sort",
+      "language": "C",
+      "standard": "C11",
+      "area": "资源与算法",
+      "title": "插入排序与稳定性",
+      "summary": "维护已排序前缀，把新元素插入正确位置。",
+      "rules": [
+        "维护已排序前缀，把新元素插入正确位置。",
+        "只右移大于 key 的元素，相同键保持原先次序。",
+        "适合小规模或接近有序的数据，不是所有规模默认选择。"
+      ],
+      "pitfall": "把 > 改为 >= 可能破坏稳定性；先检查 j>0 再读 a[j-1]。",
+      "task": "输入 n（0至100）和 n 个绝对值≤10000的整数，用插入排序升序输出。",
+      "steps": [
+        "保存 key。",
+        "右移较大元素。",
+        "把 key 放入空位。"
+      ],
+      "complexity": "最坏 O(n²)，最好 O(n)，额外空间 O(1)。",
+      "code": "#include <stdio.h>\nint main(void) {\n    int n, a[100];\n    if (scanf(\"%d\", &n) != 1 || n < 0 || n > 100) return 1;\n    for (int i = 0; i < n; ++i) if (scanf(\"%d\", &a[i]) != 1 || a[i] < -10000 || a[i] > 10000) return 1;\n    for (int i = 1; i < n; ++i) {\n        int key = a[i], j = i;\n        while (j > 0 && a[j-1] > key) { a[j] = a[j-1]; --j; }\n        a[j] = key;\n    }\n    for (int i = 0; i < n; ++i) printf(\"%s%d\", i ? \" \" : \"\", a[i]);\n    putchar('\\n'); return 0;\n}\n",
+      "cases": [
+        {
+          "input": "5 3 1 2 1 -1\n",
+          "output": "-1 1 1 2 3\n"
+        },
+        {
+          "input": "0\n",
+          "output": "\n"
+        },
+        {
+          "input": "3 1 2 3\n",
+          "output": "1 2 3\n"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "每轮维护的性质是？",
+          "options": [
+            "后缀总有序",
+            "已处理前缀有序",
+            "只比较一次",
+            "长度递减"
+          ],
+          "answer": 1,
+          "explanation": "插入后有序前缀长度增加1。"
+        },
+        {
+          "prompt": "最坏时间复杂度是？",
+          "options": [
+            "O(log n)",
+            "O(n)",
+            "O(n²)",
+            "O(1)"
+          ],
+          "answer": 2,
+          "explanation": "逆序时每个元素可能移过全部前驱。"
+        },
+        {
+          "prompt": "保持稳定性应右移满足哪项的元素？",
+          "options": [
+            "a[j-1]>key",
+            "a[j-1]>=key",
+            "a[j-1]==key",
+            "无条件移动"
+          ],
+          "answer": 0,
+          "explanation": "严格大于才能避免相等新元素越过旧元素。"
+        }
+      ],
+      "reference": "C11 §6.8.5；原创教学算法"
+    },
+    {
+      "id": "c-list",
+      "language": "C",
+      "standard": "C11",
+      "area": "资源与算法",
+      "title": "单链表头插与释放",
+      "summary": "改指针前要明确哪些节点仍可达。",
+      "rules": [
+        "改指针前要明确哪些节点仍可达。",
+        "头插先让新节点 next 指向旧头，再更新 head。",
+        "释放前保存 next，释放后不可再读取节点成员。"
+      ],
+      "pitfall": "先更新 head 再设置 next 易丢失旧链表或产生自环。",
+      "task": "输入 n（0至100）和 n 个绝对值≤10000的整数，依次头插、遍历输出、释放全部节点。",
+      "steps": [
+        "分配节点并检查。",
+        "连接旧头，更新头。",
+        "遍历输出，再保存后继并释放。"
+      ],
+      "complexity": "时间 O(n)，节点存储 O(n)，释放额外空间 O(1)。",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\nstruct Node { int value; struct Node *next; };\nstatic void clear(struct Node *p) {\n    while (p != NULL) { struct Node *next = p->next; free(p); p = next; }\n}\nint main(void) {\n    int n; struct Node *head = NULL;\n    if (scanf(\"%d\", &n) != 1 || n < 0 || n > 100) return 1;\n    for (int i = 0; i < n; ++i) {\n        int x;\n        if (scanf(\"%d\", &x) != 1 || x < -10000 || x > 10000) { clear(head); return 1; }\n        struct Node *p = malloc(sizeof *p);\n        if (p == NULL) { clear(head); return 1; }\n        p->value = x; p->next = head; head = p;\n    }\n    int first = 1;\n    for (struct Node *p = head; p != NULL; p = p->next) { printf(\"%s%d\", first ? \"\" : \" \", p->value); first = 0; }\n    putchar('\\n'); clear(head); return 0;\n}\n",
+      "cases": [
+        {
+          "input": "3 1 2 3\n",
+          "output": "3 2 1\n"
+        },
+        {
+          "input": "0\n",
+          "output": "\n"
+        },
+        {
+          "input": "1 -5\n",
+          "output": "-5\n"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "头插1、2、3后遍历次序是？",
+          "options": [
+            "1 2 3",
+            "3 2 1",
+            "2 1 3",
+            "1 3 2"
+          ],
+          "answer": 1,
+          "explanation": "每个新节点成为头。"
+        },
+        {
+          "prompt": "free(p) 前应该保存？",
+          "options": [
+            "p->next",
+            "释放后的 p->next",
+            "sizeof(p)作为长度",
+            "无需状态"
+          ],
+          "answer": 0,
+          "explanation": "保存后继以免访问已释放节点。"
+        },
+        {
+          "prompt": "无额外索引的单链表找第 k 个节点通常需？",
+          "options": [
+            "O(1)",
+            "O(log k)",
+            "O(k)",
+            "O(k²)"
+          ],
+          "answer": 2,
+          "explanation": "从头依次沿 next 前进。"
+        }
+      ],
+      "reference": "C11 §6.7.2.1、§7.22.3"
+    },
+    {
+      "id": "cpp-ref",
+      "language": "C++",
+      "standard": "C++17",
+      "area": "引用与对象",
+      "title": "引用参数与 const 引用",
+      "summary": "用引用表达别名，用 const 限定操作。",
+      "rules": [
+        "用引用表达别名，用 const 限定操作。",
+        "T& 可修改绑定对象，const T& 用于只读访问。",
+        "引用不能重新绑定，对引用赋值会修改原对象。"
+      ],
+      "pitfall": "不要返回局部对象引用；只读引用不代表被引用对象永久存活。",
+      "task": "输入两个绝对值≤10000的整数，用 int& 交换，用 const int& 读取输出。",
+      "steps": [
+        "引用接收实参。",
+        "临时变量交换值。",
+        "只读引用输出。"
+      ],
+      "complexity": "时间与额外空间 O(1)。",
+      "code": "#include <iostream>\nvoid swap_ref(int& a, int& b) { int t = a; a = b; b = t; }\nvoid show(const int& a, const int& b) { std::cout << a << ' ' << b << '\\n'; }\nint main() {\n    int a, b;\n    if (!(std::cin >> a >> b) || a < -10000 || a > 10000 || b < -10000 || b > 10000) return 1;\n    swap_ref(a, b); show(a, b);\n}\n",
+      "cases": [
+        {
+          "input": "2 9\n",
+          "output": "9 2\n"
+        },
+        {
+          "input": "0 -1\n",
+          "output": "-1 0\n"
+        },
+        {
+          "input": "5 5\n",
+          "output": "5 5\n"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "int x=1; int& r=x; r=4; 后 x 为？",
+          "options": [
+            "1",
+            "4",
+            "地址值",
+            "未定义"
+          ],
+          "answer": 1,
+          "explanation": "引用是别名，修改同一对象。"
+        },
+        {
+          "prompt": "const std::string& 形参通常用于？",
+          "options": [
+            "必定复制",
+            "通过它修改字符串",
+            "只读访问并避免参数复制",
+            "只接收空串"
+          ],
+          "answer": 2,
+          "explanation": "绑定 const 引用本身不复制字符串。"
+        },
+        {
+          "prompt": "int& r=x; r=y; 含义是？",
+          "options": [
+            "把 y 的值赋给 x",
+            "r 改为绑定 y",
+            "创建第三对象",
+            "交换 x、y"
+          ],
+          "answer": 0,
+          "explanation": "给引用赋值就是给原对象赋值。"
+        }
+      ],
+      "reference": "C++17 草案 [dcl.ref]、[dcl.type.cv]"
+    },
+    {
+      "id": "cpp-class",
+      "language": "C++",
+      "standard": "C++17",
+      "area": "引用与对象",
+      "title": "类封装与不变量",
+      "summary": "公开操作应保持对象状态有效。",
+      "rules": [
+        "公开操作应保持对象状态有效。",
+        "private 限制普通外部代码直接访问成员。",
+        "构造函数建立状态，失败操作应保留明确的不变量。"
+      ],
+      "pitfall": "封装不只是把字段设为 private，还要设计合法操作；本例输入检查保证初始余额非负。",
+      "task": "输入初始余额和取款额（均0至10000），输出取款后余额；不足则输出 REJECT 和原余额。",
+      "steps": [
+        "构造账户。",
+        "检查金额再修改余额。",
+        "const 访问函数返回余额。"
+      ],
+      "complexity": "时间与额外空间 O(1)。",
+      "code": "#include <iostream>\nclass Account {\n    int balance_;\npublic:\n    explicit Account(int balance) : balance_(balance) {}\n    bool withdraw(int amount) {\n        if (amount < 0 || amount > balance_) return false;\n        balance_ -= amount; return true;\n    }\n    int balance() const { return balance_; }\n};\nint main() {\n    int b, amount;\n    if (!(std::cin >> b >> amount) || b < 0 || b > 10000 || amount < 0 || amount > 10000) return 1;\n    Account a(b);\n    if (!a.withdraw(amount)) std::cout << \"REJECT \";\n    std::cout << a.balance() << '\\n';\n}\n",
+      "cases": [
+        {
+          "input": "100 30\n",
+          "output": "70\n"
+        },
+        {
+          "input": "20 30\n",
+          "output": "REJECT 20\n"
+        },
+        {
+          "input": "0 0\n",
+          "output": "0\n"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "private 成员主要限制？",
+          "options": [
+            "本类函数也不能访问",
+            "普通外部代码直接访问",
+            "不能构造对象",
+            "对象不能有状态"
+          ],
+          "answer": 1,
+          "explanation": "本类成员函数可访问 private，普通外部代码不行。"
+        },
+        {
+          "prompt": "本例余额20取款30后？",
+          "options": [
+            "余额-10",
+            "清零",
+            "拒绝且仍20",
+            "自动加钱"
+          ],
+          "answer": 2,
+          "explanation": "先检查再修改，失败保持原状态。"
+        },
+        {
+          "prompt": "balance() const 的 const 表示？",
+          "options": [
+            "不能通过 this 修改普通非 mutable 成员",
+            "返回值永远固定",
+            "类不能构造",
+            "必为静态函数"
+          ],
+          "answer": 0,
+          "explanation": "const 成员函数提供只读接口。"
+        }
+      ],
+      "reference": "C++17 草案 [class.access]、[class.ctor]；Core Guidelines C.2"
+    },
+    {
+      "id": "cpp-lifetime",
+      "language": "C++",
+      "standard": "C++17",
+      "area": "引用与对象",
+      "title": "构造析构与作用域",
+      "summary": "自动对象按作用域管理生存期。",
+      "rules": [
+        "自动对象按作用域管理生存期。",
+        "执行到定义时构造，正常退出时按构造完成的相反次序析构。",
+        "本例不依赖可选复制消除。"
+      ],
+      "pitfall": "离开作用域后不可通过旧地址或引用访问对象；析构函数一般不应抛出异常。",
+      "task": "无输入，观察外层对象A与内层对象B的构造析构次序。",
+      "steps": [
+        "构造A。",
+        "内层构造B，退出时销毁B。",
+        "输出end，结束时销毁A。"
+      ],
+      "complexity": "本例时间与额外空间 O(1)。",
+      "code": "#include <iostream>\nstruct Trace {\n    char id;\n    explicit Trace(char name) : id(name) { std::cout << '+' << id << '\\n'; }\n    ~Trace() { std::cout << '-' << id << '\\n'; }\n};\nint main() {\n    Trace a('A');\n    { Trace b('B'); }\n    std::cout << \"end\\n\";\n}\n",
+      "cases": [
+        {
+          "input": "",
+          "output": "+A\n+B\n-B\nend\n-A\n"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "同作用域依次构造 a、b，正常退出析构次序？",
+          "options": [
+            "a再b",
+            "b再a",
+            "任意",
+            "不析构"
+          ],
+          "answer": 1,
+          "explanation": "按构造完成的相反次序。"
+        },
+        {
+          "prompt": "本例 b 在何时析构？",
+          "options": [
+            "程序启动前",
+            "a构造前",
+            "内层作用域退出时",
+            "必须手动delete"
+          ],
+          "answer": 2,
+          "explanation": "自动对象随其作用域结束而销毁。"
+        },
+        {
+          "prompt": "返回局部自动对象引用后再使用会？",
+          "options": [
+            "悬空，不能访问已结束生存期对象",
+            "自动全局化",
+            "永久存活",
+            "必定复制"
+          ],
+          "answer": 0,
+          "explanation": "返回引用不能延长局部变量生存期。"
+        }
+      ],
+      "reference": "C++17 草案 [basic.life]、[stmt.dcl]；Core Guidelines C.36"
+    },
+    {
+      "id": "cpp-copy",
+      "language": "C++",
+      "standard": "C++17",
+      "area": "引用与对象",
+      "title": "值语义与标准容器复制",
+      "summary": "标准容器成员通常可用默认特殊成员函数。",
+      "rules": [
+        "标准容器成员通常可用默认特殊成员函数。",
+        "vector<int> 复制产生独立元素序列。",
+        "裸拥有指针的默认复制只复制地址，不能套用深复制结论。"
+      ],
+      "pitfall": "不要把容器的值语义结论套到拥有裸指针的自定义类。",
+      "task": "输入 x（绝对值≤10000），复制含 vector<int> 的 Box，副本首元素加1，输出原值与副本值。",
+      "steps": [
+        "构造含一个元素的Box。",
+        "复制得到独立容器。",
+        "修改副本并对比。"
+      ],
+      "complexity": "本例 O(1)；推广 n 元素时复制时间、额外存储 O(n)。",
+      "code": "#include <iostream>\n#include <vector>\nstruct Box { std::vector<int> values; };\nint main() {\n    int x;\n    if (!(std::cin >> x) || x < -10000 || x > 10000) return 1;\n    Box a{{x}}; Box b = a;\n    b.values[0] += 1;\n    std::cout << a.values[0] << ' ' << b.values[0] << '\\n';\n}\n",
+      "cases": [
+        {
+          "input": "3\n",
+          "output": "3 4\n"
+        },
+        {
+          "input": "0\n",
+          "output": "0 1\n"
+        },
+        {
+          "input": "-5\n",
+          "output": "-5 -4\n"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "vector<int> b=a 后修改 b[0]，a[0]？",
+          "options": [
+            "随之改变",
+            "保持原值",
+            "变0",
+            "总是未定义"
+          ],
+          "answer": 1,
+          "explanation": "副本具有独立元素。"
+        },
+        {
+          "prompt": "默认复制一个裸指针成员意味着？",
+          "options": [
+            "深复制整个对象",
+            "变成智能指针",
+            "只复制地址值",
+            "禁用析构"
+          ],
+          "answer": 2,
+          "explanation": "地址相同可能引出所有权问题。"
+        },
+        {
+          "prompt": "资源由 vector 等成员管理且无需定制时，合理做法？",
+          "options": [
+            "优先默认特殊成员函数（Rule of Zero）",
+            "必须空析构",
+            "memcpy任何类",
+            "删除全部成员"
+          ],
+          "answer": 0,
+          "explanation": "让资源管理成员负责复制和销毁。"
+        }
+      ],
+      "reference": "C++17 草案 [class.copy.ctor]、[vector.cons]；Core Guidelines C.20"
+    },
+    {
+      "id": "cpp-virtual",
+      "language": "C++",
+      "standard": "C++17",
+      "area": "面向对象与泛型",
+      "title": "虚函数与多态调用",
+      "summary": "通过基类引用或指针进行动态分派。",
+      "rules": [
+        "通过基类引用或指针进行动态分派。",
+        "override 检查是否确实重写基类虚函数。",
+        "通过基类指针删除派生对象，需合适的虚析构接口。"
+      ],
+      "pitfall": "按基类值复制派生对象可能切片；本例用引用保留动态类型。",
+      "task": "输入矩形宽高（1至100），经 const Shape& 调用 area 输出面积。",
+      "steps": [
+        "基类定义虚接口和虚析构。",
+        "矩形重写面积。",
+        "通过基类引用调用。"
+      ],
+      "complexity": "时间与额外空间 O(1)。",
+      "code": "#include <iostream>\nstruct Shape {\n    virtual int area() const = 0;\n    virtual ~Shape() = default;\n};\nclass Rectangle : public Shape {\n    int w_, h_;\npublic:\n    Rectangle(int w, int h) : w_(w), h_(h) {}\n    int area() const override { return w_ * h_; }\n};\nint measure(const Shape& s) { return s.area(); }\nint main() {\n    int w, h;\n    if (!(std::cin >> w >> h) || w < 1 || w > 100 || h < 1 || h > 100) return 1;\n    Rectangle r(w, h); std::cout << measure(r) << '\\n';\n}\n",
+      "cases": [
+        {
+          "input": "3 4\n",
+          "output": "12\n"
+        },
+        {
+          "input": "1 1\n",
+          "output": "1\n"
+        },
+        {
+          "input": "10 2\n",
+          "output": "20\n"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "经基类引用调用被重写的虚函数通常选？",
+          "options": [
+            "总基类",
+            "动态类型的最终重写版本",
+            "按名字",
+            "随机"
+          ],
+          "answer": 1,
+          "explanation": "虚调用按对象动态类型分派。"
+        },
+        {
+          "prompt": "override 用途？",
+          "options": [
+            "自动重载",
+            "禁止调用",
+            "编译检查确实重写了虚函数",
+            "变成模板"
+          ],
+          "answer": 2,
+          "explanation": "签名不匹配可被检查出来。"
+        },
+        {
+          "prompt": "计划经 Base* 删除 Derived，通常基类析构应？",
+          "options": [
+            "public virtual",
+            "非虚且private后仍随意删",
+            "无需析构",
+            "必须free"
+          ],
+          "answer": 0,
+          "explanation": "经基类删除派生对象需要虚析构接口。"
+        }
+      ],
+      "reference": "C++17 草案 [class.virtual]、[class.dtor]；Core Guidelines C.35"
+    },
+    {
+      "id": "cpp-template",
+      "language": "C++",
+      "standard": "C++17",
+      "area": "面向对象与泛型",
+      "title": "函数模板与类型推导",
+      "summary": "模板代码仍有操作要求与类型约束。",
+      "rules": [
+        "模板代码仍有操作要求与类型约束。",
+        "两个形参使用同一 T 时，普通推导需类型一致。",
+        "模板体使用的比较、复制等操作须有效。"
+      ],
+      "pitfall": "不能假定 max_value(1,2.5) 会为单个 T 自动推导公共类型；本例按值返回避免引用悬空。",
+      "task": "无输入，模板分别对 int、double 求两个值的最大值。",
+      "steps": [
+        "定义 template<class T>。",
+        "比较后按值返回。",
+        "两组同类型实参实例化。"
+      ],
+      "complexity": "比较复制视为 O(1) 时，时间与额外空间 O(1)。",
+      "code": "#include <iostream>\ntemplate<class T> T max_value(T a, T b) { return a < b ? b : a; }\nint main() {\n    std::cout << max_value(3, 8) << '\\n';\n    std::cout << max_value(2.5, 1.5) << '\\n';\n}\n",
+      "cases": [
+        {
+          "input": "",
+          "output": "8\n2.5\n"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "template<class T> T f(T,T); 无其他重载时 f(1,2.5)？",
+          "options": [
+            "自动double",
+            "自动int",
+            "推导冲突，调用不成立",
+            "运行时选"
+          ],
+          "answer": 2,
+          "explanation": "一个 T 分别推导出 int 与 double；可以显式指定合适类型。"
+        },
+        {
+          "prompt": "本例 max_value<T> 对 T 的要求主要是？",
+          "options": [
+            "支持所用比较、值传递与返回",
+            "必须int",
+            "必须虚析构",
+            "必须数组"
+          ],
+          "answer": 0,
+          "explanation": "模板体的操作必须对该类型有效。"
+        },
+        {
+          "prompt": "max_value(3,8) 返回？",
+          "options": [
+            "3",
+            "8",
+            "11",
+            "5"
+          ],
+          "answer": 1,
+          "explanation": "3<8，返回第二值。"
+        }
+      ],
+      "reference": "C++17 草案 [temp.deduct.call]、[temp.inst]"
+    },
+    {
+      "id": "cpp-vector",
+      "language": "C++",
+      "standard": "C++17",
+      "area": "标准库与资源",
+      "title": "vector、容量与失效",
+      "summary": "区分元素个数与可容纳空间。",
+      "rules": [
+        "区分元素个数与可容纳空间。",
+        "reserve 不增加 size，不能据此写 v[0]。",
+        "扩容重新分配后，原元素迭代器、指针、引用失效。"
+      ],
+      "pitfall": "不要跨可能扩容的操作保存旧元素地址并继续使用。",
+      "task": "输入 n（0至100）与 n 个绝对值≤10000的整数，vector保存后输出个数和总和。",
+      "steps": [
+        "reserve预留。",
+        "push_back建立元素。",
+        "遍历累加。"
+      ],
+      "complexity": "时间 O(n)，存储 O(n)；push_back 摊还 O(1)。",
+      "code": "#include <iostream>\n#include <vector>\nint main() {\n    int n;\n    if (!(std::cin >> n) || n < 0 || n > 100) return 1;\n    std::vector<int> v; v.reserve(static_cast<std::size_t>(n));\n    for (int i = 0; i < n; ++i) {\n        int x; if (!(std::cin >> x) || x < -10000 || x > 10000) return 1;\n        v.push_back(x);\n    }\n    long long sum = 0; for (int x : v) sum += x;\n    std::cout << v.size() << ' ' << sum << '\\n';\n}\n",
+      "cases": [
+        {
+          "input": "3 2 4 6\n",
+          "output": "3 12\n"
+        },
+        {
+          "input": "0\n",
+          "output": "0 0\n"
+        },
+        {
+          "input": "2 -5 5\n",
+          "output": "2 0\n"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "空 vector v; v.reserve(10); 后 size 为？",
+          "options": [
+            "10",
+            "0",
+            "1",
+            "取决于地址"
+          ],
+          "answer": 1,
+          "explanation": "只预留容量，不创建元素。"
+        },
+        {
+          "prompt": "push_back 引发重分配后，原元素迭代器？",
+          "options": [
+            "永远有效",
+            "变下标",
+            "失效，不能解引用",
+            "自动指向末尾"
+          ],
+          "answer": 2,
+          "explanation": "重新分配使原存储上的迭代器、引用、指针失效。"
+        },
+        {
+          "prompt": "空 vector<int> 建立10个零，可用？",
+          "options": [
+            "v.resize(10)",
+            "reserve后写v[9]",
+            "v.clear()",
+            "v.capacity()=10"
+          ],
+          "answer": 0,
+          "explanation": "resize增加元素，新 int 值初始化为0。"
+        }
+      ],
+      "reference": "C++17 草案 [vector.capacity]、[vector.modifiers]"
+    },
+    {
+      "id": "cpp-sort",
+      "language": "C++",
+      "standard": "C++17",
+      "area": "标准库与资源",
+      "title": "sort 与严格弱序",
+      "summary": "比较器描述谁应排在前面。",
+      "rules": [
+        "比较器描述谁应排在前面。",
+        "严格弱序要求 comp(x,x) 为 false。",
+        "std::sort 不保证等价元素原相对次序，有需要用 stable_sort。"
+      ],
+      "pitfall": "不要用 >= 作降序比较器；相等时为 true 违反要求。",
+      "task": "输入 n（0至100）及 n 对编号与分数（均0至10000），分数降序、同分编号升序，逐行输出。",
+      "steps": [
+        "保存记录。",
+        "比较器先分数，再编号。",
+        "sort后遍历输出。"
+      ],
+      "complexity": "O(n log n) 次比较；输入存储 O(n)，标准接口不承诺统一额外空间界。",
+      "code": "#include <algorithm>\n#include <iostream>\n#include <vector>\nstruct Item { int id, score; };\nint main() {\n    int n;\n    if (!(std::cin >> n) || n < 0 || n > 100) return 1;\n    std::vector<Item> a;\n    for (int i = 0; i < n; ++i) {\n        Item x;\n        if (!(std::cin >> x.id >> x.score) || x.id < 0 || x.id > 10000 || x.score < 0 || x.score > 10000) return 1;\n        a.push_back(x);\n    }\n    std::sort(a.begin(), a.end(), [](const Item& x, const Item& y) {\n        return x.score != y.score ? x.score > y.score : x.id < y.id;\n    });\n    for (const auto& x : a) std::cout << x.id << ' ' << x.score << '\\n';\n}\n",
+      "cases": [
+        {
+          "input": "3 3 90 1 90 2 95\n",
+          "output": "2 95\n1 90\n3 90\n"
+        },
+        {
+          "input": "0\n",
+          "output": ""
+        },
+        {
+          "input": "2 8 1 7 1\n",
+          "output": "7 1\n8 1\n"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "sort 比较器 comp(x,x) 应为？",
+          "options": [
+            "true",
+            "false",
+            "随实现",
+            "必须抛异常"
+          ],
+          "answer": 1,
+          "explanation": "严格弱序要求非自反。"
+        },
+        {
+          "prompt": "int 降序排序比较器适合？",
+          "options": [
+            "a>=b",
+            "a==b",
+            "a>b",
+            "a<=b"
+          ],
+          "answer": 2,
+          "explanation": "严格大于在相等时为false。"
+        },
+        {
+          "prompt": "std::sort 是否保证等价元素原次序？",
+          "options": [
+            "不保证，可考虑 stable_sort",
+            "总保证",
+            "仅奇数长度",
+            "按变量名决定"
+          ],
+          "answer": 0,
+          "explanation": "sort不承诺稳定，stable_sort承诺稳定性。"
+        }
+      ],
+      "reference": "C++17 草案 [alg.sorting]、[sort]"
+    },
+    {
+      "id": "cpp-map",
+      "language": "C++",
+      "standard": "C++17",
+      "area": "标准库与资源",
+      "title": "map 与词频统计",
+      "summary": "区分关联容器的查询与插入。",
+      "rules": [
+        "区分关联容器的查询与插入。",
+        "map 默认按键升序组织唯一键。",
+        "m[key] 可插入值初始化的映射值，find 不插入。"
+      ],
+      "pitfall": "本例大小写敏感，不进行中文分词或大小写归一化。",
+      "task": "输入 n（0至100）和 n 个仅小写英文字母、长度1至30的词，按词典序逐行输出词频。",
+      "steps": [
+        "检查词。",
+        "++freq[word]计数。",
+        "按键序输出。"
+      ],
+      "complexity": "O(n log(u+1)) 次键比较，u为不同词数；词长比较另计，存储 O(u) 个键值。",
+      "code": "#include <iostream>\n#include <map>\n#include <string>\nint main() {\n    int n;\n    if (!(std::cin >> n) || n < 0 || n > 100) return 1;\n    std::map<std::string, int> freq;\n    for (int i = 0; i < n; ++i) {\n        std::string s; if (!(std::cin >> s) || s.size() > 30) return 1;\n        for (char c : s) if (c < 'a' || c > 'z') return 1;\n        ++freq[s];\n    }\n    for (const auto& entry : freq) std::cout << entry.first << ' ' << entry.second << '\\n';\n}\n",
+      "cases": [
+        {
+          "input": "4 pear apple pear banana\n",
+          "output": "apple 1\nbanana 1\npear 2\n"
+        },
+        {
+          "input": "0\n",
+          "output": ""
+        },
+        {
+          "input": "2 x x\n",
+          "output": "x 2\n"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "空 map<string,int> m; ++m[\"a\"] 后值为？",
+          "options": [
+            "0",
+            "1",
+            "未初始化",
+            "-1"
+          ],
+          "answer": 1,
+          "explanation": "插入值初始化的0，再自增为1。"
+        },
+        {
+          "prompt": "只查键存在且不希望插入，可用？",
+          "options": [
+            "m[key]",
+            "m.clear()",
+            "m.find(key)",
+            "m[key]++"
+          ],
+          "answer": 2,
+          "explanation": "find不插入缺失键。"
+        },
+        {
+          "prompt": "默认 map<string,int> 遍历键通常什么次序？",
+          "options": [
+            "键升序",
+            "插入序",
+            "随机",
+            "频数降序"
+          ],
+          "answer": 0,
+          "explanation": "默认比较器按键的小于关系排序。"
+        }
+      ],
+      "reference": "C++17 草案 [map.access]、[associative.reqmts]"
+    },
+    {
+      "id": "cpp-stack",
+      "language": "C++",
+      "standard": "C++17",
+      "area": "标准库与资源",
+      "title": "栈与括号匹配",
+      "summary": "后进先出匹配最近未闭合括号。",
+      "rules": [
+        "后进先出匹配最近未闭合括号。",
+        "右括号须与栈顶类型一致，top/pop前检查非空。",
+        "扫描结束还须栈为空。"
+      ],
+      "pitfall": "只看左右括号数量不够，例如 ([)]。",
+      "task": "输入仅由 ()[]{} 组成、长度1至100的串，输出 YES 或 NO。算法对空序列判匹配，但输入协议不含空串。",
+      "steps": [
+        "左括号入栈。",
+        "右括号与栈顶匹配并弹出。",
+        "结束检查空栈。"
+      ],
+      "complexity": "时间 O(n)，最坏栈空间 O(n)。",
+      "code": "#include <iostream>\n#include <stack>\n#include <string>\nbool valid(const std::string& s) {\n    std::stack<char> st;\n    for (char c : s) {\n        if (c == '(' || c == '[' || c == '{') st.push(c);\n        else {\n            if (st.empty()) return false;\n            char left = st.top(); st.pop();\n            if (!((left == '(' && c == ')') || (left == '[' && c == ']') || (left == '{' && c == '}'))) return false;\n        }\n    }\n    return st.empty();\n}\nint main() {\n    std::string s; if (!(std::cin >> s) || s.size() > 100) return 1;\n    if (s.find_first_not_of(\"()[]{}\") != std::string::npos) return 1;\n    std::cout << (valid(s) ? \"YES\" : \"NO\") << '\\n';\n}\n",
+      "cases": [
+        {
+          "input": "([]){}\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "([)]\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "((\n",
+          "output": "NO\n"
+        },
+        {
+          "input": ")\n",
+          "output": "NO\n"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "括号匹配为何适合栈？",
+          "options": [
+            "先进先出",
+            "需最近未匹配左括号",
+            "自动排序",
+            "只处理数字"
+          ],
+          "answer": 1,
+          "explanation": "与后进先出一致。"
+        },
+        {
+          "prompt": "([)] 数量相等，是否匹配？",
+          "options": [
+            "匹配",
+            "偶数就匹配",
+            "不匹配，嵌套次序错误",
+            "看字符编码"
+          ],
+          "answer": 2,
+          "explanation": "读 ) 时栈顶是 [，不一致。"
+        },
+        {
+          "prompt": "读右括号但栈空时应？",
+          "options": [
+            "判不匹配",
+            "直接top",
+            "直接pop",
+            "补左括号后通过"
+          ],
+          "answer": 0,
+          "explanation": "没有可匹配的左括号，也不能访问空栈顶。"
+        }
+      ],
+      "reference": "C++17 草案 [stack]；经典题型原创实现"
+    },
+    {
+      "id": "cpp-raii",
+      "language": "C++",
+      "standard": "C++17",
+      "area": "标准库与资源",
+      "title": "RAII 与 unique_ptr 所有权",
+      "summary": "把资源生存期绑定管理对象生存期。",
+      "rules": [
+        "把资源生存期绑定管理对象生存期。",
+        "unique_ptr 独占资源，不可复制、可移动，移动后源为空。",
+        "make_unique 创建拥有对象，一般无需裸 new 和手工 delete。"
+      ],
+      "pitfall": "不要由同一裸地址构造两个独立 unique_ptr；std::move 是转换，转移发生在移动操作。",
+      "task": "输入 x（绝对值≤10000），创建 unique_ptr<int> 再移动，输出源是否为空及目标值。",
+      "steps": [
+        "make_unique初始化。",
+        "移动构造。",
+        "源为空、目标可访问，退出自动释放。"
+      ],
+      "complexity": "时间 O(1)，动态存储 O(1)。",
+      "code": "#include <iostream>\n#include <memory>\n#include <utility>\nint main() {\n    int x; if (!(std::cin >> x) || x < -10000 || x > 10000) return 1;\n    auto p = std::make_unique<int>(x);\n    auto q = std::move(p);\n    std::cout << (p == nullptr) << ' ' << *q << '\\n';\n}\n",
+      "cases": [
+        {
+          "input": "8\n",
+          "output": "1 8\n"
+        },
+        {
+          "input": "0\n",
+          "output": "1 0\n"
+        },
+        {
+          "input": "-9\n",
+          "output": "1 -9\n"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "unique_ptr<int> p; auto q=p; 一般如何？",
+          "options": [
+            "共享所有权",
+            "深复制整数",
+            "复制被禁用，不能这样写",
+            "变成数组"
+          ],
+          "answer": 2,
+          "explanation": "独占所有权不允许复制，可通过适当移动转移。"
+        },
+        {
+          "prompt": "auto q=std::move(p); 成功移动 unique_ptr 后 p？",
+          "options": [
+            "为空",
+            "仍共享对象",
+            "销毁q",
+            "必定非空"
+          ],
+          "answer": 0,
+          "explanation": "移动转移所有权，源为空。"
+        },
+        {
+          "prompt": "RAII 核心关系是？",
+          "options": [
+            "必须手工delete",
+            "清理绑定管理对象析构/生存期",
+            "资源全部全局化",
+            "只适用整数"
+          ],
+          "answer": 1,
+          "explanation": "管理对象生存期结束时清理资源，也适用于文件和锁。"
+        }
+      ],
+      "reference": "C++17 草案 [unique.ptr]；Core Guidelines R.1、R.20"
+    },
+    {
+      "id": "cpp-lower",
+      "language": "C++",
+      "standard": "C++17",
+      "area": "面向对象与泛型",
+      "title": "lower_bound 与区间契约",
+      "summary": "标准算法使用迭代器范围，需满足契约。",
+      "rules": [
+        "标准算法使用迭代器范围，需满足契约。",
+        "本例先 sort，再查第一个不小于目标的位置。",
+        "返回可能是 end，不能解引用；vector 上查找为对数级。"
+      ],
+      "pitfall": "输出位置属于排序后的序列，不是原下标；返回 end 要先判断。",
+      "task": "输入 n、x 与 n 个整数（0≤n≤100，数值绝对值≤10000），排序后输出第一个不小于 x 的零基位置，全部较小时输出 n。",
+      "steps": [
+        "排序。",
+        "lower_bound查找。",
+        "用迭代器差计算位置，不解引用end。"
+      ],
+      "complexity": "排序 O(n log(n+1))，查找 O(log(n+1))，输入存储 O(n)。",
+      "code": "#include <algorithm>\n#include <iostream>\n#include <vector>\nint main() {\n    int n, x;\n    if (!(std::cin >> n >> x) || n < 0 || n > 100 || x < -10000 || x > 10000) return 1;\n    std::vector<int> a;\n    for (int i = 0; i < n; ++i) {\n        int v; if (!(std::cin >> v) || v < -10000 || v > 10000) return 1; a.push_back(v);\n    }\n    std::sort(a.begin(), a.end());\n    auto it = std::lower_bound(a.begin(), a.end(), x);\n    std::cout << (it - a.begin()) << '\\n';\n}\n",
+      "cases": [
+        {
+          "input": "4 2 5 2 1 2\n",
+          "output": "1\n"
+        },
+        {
+          "input": "3 9 1 2 3\n",
+          "output": "3\n"
+        },
+        {
+          "input": "0 4\n",
+          "output": "0\n"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "[1,2,2,5] 中 lower_bound(...,2) 返回位置？",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "4"
+          ],
+          "answer": 1,
+          "explanation": "第一个不小于2的位置为1。"
+        },
+        {
+          "prompt": "返回 end 时应？",
+          "options": [
+            "直接解引用",
+            "访问下一项",
+            "视为尾后位置，不解引用",
+            "当最后元素"
+          ],
+          "answer": 2,
+          "explanation": "end 不指向实际元素。"
+        },
+        {
+          "prompt": "先排序后查找，位置对应？",
+          "options": [
+            "排序后序列",
+            "原序列首次位置",
+            "目标值",
+            "内存地址"
+          ],
+          "answer": 0,
+          "explanation": "排序已改变次序，差值对应排序后位置。"
+        }
+      ],
+      "reference": "C++17 草案 [lower.bound]、[alg.binary.search]"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict'),path=require('node:path');
 process.chdir(path.resolve(__dirname,'..'));
 const c=vm.createContext({console});
-vm.runInContext(['dist/data.js','dist/bank.js','dist/math-checks.js','dist/diagnostics.js'].map(p=>fs.readFileSync(p,'utf8')).join('\n'),c);
+vm.runInContext(['dist/data.js','dist/bank.js','dist/math-checks.js','dist/programming-data.js','dist/diagnostics.js'].map(p=>fs.readFileSync(p,'utf8')).join('\n'),c);
 const K=vm.runInContext('Knowledge',c),now=Date.UTC(2026,11,5,12),D=K.DAY;
 const first='v-4-abandon-context',second='v-4-abandon-recall',point=K.describe(first).id;
 const record=(id,time,correct=true)=>({id,time,choice:correct?K.byId.get(id).answer:(K.byId.get(id).answer+1)%4});
@@ -25,7 +25,7 @@ assert.equal(state([...good,record(first,now,false),record(second,now)]).status,
 const clean=K.analyze([{id:'removed-id',time:now,choice:0}]);assert.equal(clean.filter(p=>p.attempts).length,0);
 const allMath=K.analyze([]).filter(p=>p.scope==='数学');assert.equal(allMath.filter(p=>p.questionIds.length).length,12);
 assert.equal(allMath.filter(p=>p.attempts).length,0); // no inference from self-marked maths
-assert.equal(K.allQuestions.length,532);assert.equal(vm.runInContext('MATH_CHECKS.length',c),240);
+assert.equal(K.allQuestions.length,604);assert.equal(vm.runInContext('MATH_CHECKS.length',c),240);
 for(const q of K.allQuestions){assert.ok(K.describe(q.id),q.id);assert.equal(new Set(q.options).size,4,q.id);assert.ok(q.options[q.answer]);}
 const deck=K.select([],{scope:'CET-4',limit:20},now);assert.equal(deck.length,20);assert.equal(new Set(deck).size,20);
 assert.ok(new Set(deck.map(id=>K.describe(id).area)).size>=3);
