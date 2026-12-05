@@ -74,3 +74,9 @@ GitHub Pages工作流位于 `.github/workflows/pages.yml`。仓库的 Settings �
 240个数学客观检测版本复用原有240道变式，不重复计入535条独立练习。数学自查勾选不参与掌握判定。听力、写作和段落翻译的自动判分覆盖不足会明确提示。
 
 运行 `node tests/check_diagnostics.cjs` 检查诊断规则。详细规则、证据要求与局限见 [诊断说明](docs/KNOWLEDGE_DIAGNOSTICS.md)。提醒在网页内更新，不发送系统通知。
+
+## 考前清单
+
+[打开网页版清单](dist/exam-checklist.html) · [可打印PDF](dist/cet_exam_checklist.pdf) · [来源与文字版](docs/CET_EXAM_CHECKLIST.md)
+
+基于2024年6月、12月四级与六级各第1套公开整理材料抽查，以及官方写作评分描述，提供28个样本词汇、20个搭配、12个熟词义项和12组原创写作句式。不是全量词频排行或押题，也不承诺固定句式自动加分。

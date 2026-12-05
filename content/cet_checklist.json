@@ -1,0 +1,451 @@
+{
+  "core": [
+    [
+      "distinction",
+      "n. 区别",
+      "draw a distinction between A and B",
+      "S2"
+    ],
+    [
+      "involve",
+      "v. 涉及；包含",
+      "involve doing something",
+      "S2"
+    ],
+    [
+      "contradictory",
+      "adj. 相互矛盾的",
+      "contradictory explanations",
+      "S2"
+    ],
+    [
+      "moderate",
+      "adj. 适度的",
+      "moderate exercise",
+      "S2"
+    ],
+    [
+      "vigorous",
+      "adj. 剧烈的；有活力的",
+      "vigorous physical activity",
+      "S2"
+    ],
+    [
+      "evidence",
+      "n. 证据，通常不可数",
+      "provide evidence for a claim",
+      "S2"
+    ],
+    [
+      "approximately",
+      "adv. 大约",
+      "approximately thirty minutes",
+      "S3"
+    ],
+    [
+      "assume",
+      "v. 假定；承担",
+      "assume responsibility",
+      "S3"
+    ],
+    [
+      "comprehend",
+      "v. 理解",
+      "comprehend a difficult argument",
+      "S3"
+    ],
+    [
+      "deteriorate",
+      "v. 恶化，常作不及物动词",
+      "conditions begin to deteriorate",
+      "S3"
+    ],
+    [
+      "sample",
+      "n. 样本；v. 抽样",
+      "a representative sample",
+      "S3"
+    ],
+    [
+      "flexibility",
+      "n. 灵活性",
+      "offer greater flexibility",
+      "S3"
+    ],
+    [
+      "alleviate",
+      "v. 减轻",
+      "alleviate financial pressure",
+      "S4"
+    ],
+    [
+      "cognitive",
+      "adj. 认知的",
+      "cognitive development",
+      "S4"
+    ],
+    [
+      "consensus",
+      "n. 共识",
+      "reach a consensus on a proposal",
+      "S4"
+    ],
+    [
+      "constraint",
+      "n. 限制；约束",
+      "work within time constraints",
+      "S4"
+    ],
+    [
+      "incentive",
+      "n. 激励因素",
+      "an incentive to save energy",
+      "S4"
+    ],
+    [
+      "intervene",
+      "v. 干预",
+      "intervene in a dispute",
+      "S4"
+    ],
+    [
+      "renewable",
+      "adj. 可再生的",
+      "renewable electricity",
+      "S4"
+    ],
+    [
+      "infrastructure",
+      "n. 基础设施，通常不可数",
+      "transport infrastructure",
+      "S4"
+    ],
+    [
+      "likelihood",
+      "n. 可能性",
+      "reduce the likelihood of errors",
+      "S5"
+    ],
+    [
+      "realistic",
+      "adj. 现实可行的",
+      "a realistic timetable",
+      "S5"
+    ],
+    [
+      "persistently",
+      "adv. 坚持不懈地",
+      "work persistently on a task",
+      "S5"
+    ],
+    [
+      "proficiency",
+      "n. 熟练程度",
+      "proficiency in written English",
+      "S5"
+    ],
+    [
+      "optimal",
+      "adj. 最佳的",
+      "an optimal balance",
+      "S5"
+    ],
+    [
+      "thrifty",
+      "adj. 节俭的",
+      "a thrifty lifestyle",
+      "S5"
+    ],
+    [
+      "diversification",
+      "n. 多样化",
+      "the diversification of crops",
+      "S5"
+    ],
+    [
+      "resilient",
+      "adj. 能恢复的；有韧性的",
+      "remain resilient after a setback",
+      "S5"
+    ]
+  ],
+  "phrases": [
+    [
+      "have access to",
+      "能够获得或使用",
+      "to 后接名词"
+    ],
+    [
+      "make use of",
+      "利用",
+      "区别于 be used to doing"
+    ],
+    [
+      "contribute to",
+      "促成；贡献于",
+      "to 为介词，接名词或动名词"
+    ],
+    [
+      "result in / result from",
+      "导致 / 由……造成",
+      "不要颠倒因果方向"
+    ],
+    [
+      "account for",
+      "解释；占某比例",
+      "根据上下文判定义项"
+    ],
+    [
+      "take ... into account",
+      "把……考虑在内",
+      "consider 后不再加 about"
+    ],
+    [
+      "be associated with",
+      "与……有关联",
+      "关联不自动等于因果"
+    ],
+    [
+      "distinguish A from B",
+      "区分 A 与 B",
+      "也可用 between A and B"
+    ],
+    [
+      "in contrast to",
+      "与……相对照",
+      "to 后接名词"
+    ],
+    [
+      "in terms of",
+      "就……而言",
+      "后接明确比较维度"
+    ],
+    [
+      "a shortage of",
+      "……短缺",
+      "如 a shortage of seats"
+    ],
+    [
+      "meet the demand for",
+      "满足对……的需求",
+      "for 后接需求对象"
+    ],
+    [
+      "keep track of",
+      "跟踪了解",
+      "如 keep track of progress"
+    ],
+    [
+      "be committed to",
+      "致力于",
+      "to 后接名词或动名词"
+    ],
+    [
+      "adapt to",
+      "适应",
+      "不与 adopt（采用）混淆"
+    ],
+    [
+      "cope with",
+      "应对",
+      "with 不省略"
+    ],
+    [
+      "pose a challenge to",
+      "给……带来挑战",
+      "challenge 可数"
+    ],
+    [
+      "raise awareness of",
+      "提高对……的认识",
+      "awareness 通常不可数"
+    ],
+    [
+      "not necessarily",
+      "不一定",
+      "不等于 necessarily not"
+    ],
+    [
+      "be likely to do",
+      "很可能做……",
+      "与 likelihood of doing 区分"
+    ]
+  ],
+  "polysemy": [
+    [
+      "address",
+      "地址 / 处理问题",
+      "address a problem"
+    ],
+    [
+      "issue",
+      "问题 / 发行",
+      "issue a statement"
+    ],
+    [
+      "subject",
+      "科目 / 对象；使遭受",
+      "be subject to change"
+    ],
+    [
+      "charge",
+      "收费 / 指控 / 负责",
+      "in charge of a team"
+    ],
+    [
+      "interest",
+      "兴趣 / 利息",
+      "pay interest on a loan"
+    ],
+    [
+      "current",
+      "当前的 / 水流；电流",
+      "current research"
+    ],
+    [
+      "novel",
+      "小说 / 新颖的",
+      "a novel solution"
+    ],
+    [
+      "major",
+      "主要的 / 专业；主修",
+      "major in chemistry"
+    ],
+    [
+      "conduct",
+      "进行 / 行为",
+      "conduct an interview"
+    ],
+    [
+      "yield",
+      "产量 / 产生；让步",
+      "yield useful information"
+    ],
+    [
+      "claim",
+      "声称 / 索赔；主张",
+      "support a claim"
+    ],
+    [
+      "decline",
+      "下降 / 婉拒",
+      "decline an invitation"
+    ]
+  ],
+  "basic": [
+    {
+      "purpose": "明确立场并限定条件",
+      "frame": "I would support X, provided that Y.",
+      "example": "I would support longer opening hours, provided that staff receive adequate rest.",
+      "meaning": "我支持延长开放时间，前提是工作人员得到充分休息。",
+      "check": "provided that 后接完整从句；X、Y 必须与题目有关。"
+    },
+    {
+      "purpose": "解释理由",
+      "frame": "One reason for this is that ...",
+      "example": "One reason for this is that clear deadlines help students plan their work.",
+      "meaning": "原因之一是明确的截止时间能帮助学生安排任务。",
+      "check": "that 后接完整陈述句；写出具体原因，不要只重复立场。"
+    },
+    {
+      "purpose": "用例子支撑观点",
+      "frame": "For example, ...",
+      "example": "For example, a shared calendar can help team members coordinate their tasks.",
+      "meaning": "例如，共享日历可以帮助组员协调任务。",
+      "check": "例子需回应前一句；不编造调查百分比或研究结论。"
+    },
+    {
+      "purpose": "承认局限后提出观点",
+      "frame": "Although X, Y.",
+      "example": "Although online courses are convenient, students still need opportunities for face-to-face discussion.",
+      "meaning": "尽管在线课程方便，学生仍需要面对面讨论的机会。",
+      "check": "although 与 but 不在同一结构中重复连接。"
+    },
+    {
+      "purpose": "提出可执行建议",
+      "frame": "To address X, Y should ...",
+      "example": "To reduce packaging waste, retailers should offer reusable delivery boxes.",
+      "meaning": "为减少包装浪费，零售商应提供可重复使用的配送箱。",
+      "check": "行动主体、具体动作和目标要对应；不要写空泛口号。"
+    },
+    {
+      "purpose": "避免以偏概全",
+      "frame": "This does not mean that ...",
+      "example": "This does not mean that every task should be completed with digital tools.",
+      "meaning": "这并不意味着每项任务都应该借助数字工具完成。",
+      "check": "This 要有清楚指代；否定后补充合理界限。"
+    }
+  ],
+  "advanced": [
+    {
+      "purpose": "聚焦评价标准",
+      "frame": "What matters most is whether ...",
+      "example": "What matters most is whether feedback helps students improve their next attempt.",
+      "meaning": "最重要的是反馈能否帮助学生改进下一次尝试。",
+      "check": "whether 表示“是否”；不要在从句里使用疑问句倒装。"
+    },
+    {
+      "purpose": "呈现并列收益",
+      "frame": "Not only does X ..., but it also ...",
+      "example": "Not only does regular practice improve accuracy, but it also builds confidence.",
+      "meaning": "规律练习不仅提高准确度，也能建立信心。",
+      "check": "句首 Not only 导致第一分句部分倒装；does 后用动词原形。"
+    },
+    {
+      "purpose": "强调必要条件",
+      "frame": "Only when + clause + can + subject + verb ...",
+      "example": "Only when goals are realistic can a study plan remain manageable.",
+      "meaning": "只有目标切实可行，学习计划才能保持可执行。",
+      "check": "例句中 when 从句用陈述语序，主句用 can + 主语 + 动词原形。"
+    },
+    {
+      "purpose": "做有分寸的因果论证",
+      "frame": "X may support Y, but it does not necessarily lead to Z.",
+      "example": "Access to information may support learning, but it does not necessarily lead to understanding.",
+      "meaning": "信息可获取性可能有助于学习，却不一定带来理解。",
+      "check": "may 与 not necessarily 表示限度；不要把相关性直接说成必然因果。"
+    },
+    {
+      "purpose": "讨论假设方案",
+      "frame": "If X did ..., Y would ...",
+      "example": "If the library introduced a booking system, visitors would be able to reserve a limited number of seats.",
+      "meaning": "如果图书馆引入预约系统，访客就能预订有限数量的座位。",
+      "check": "用于假设性方案；一般真实条件句则常用 if + 现在时，主句将来时。"
+    },
+    {
+      "purpose": "比较重点而非绝对否定",
+      "frame": "The aim is not simply to X, but to Y.",
+      "example": "The aim is not simply to finish more exercises, but to identify and correct recurring mistakes.",
+      "meaning": "目标不只是做更多练习，而是识别并纠正反复出现的错误。",
+      "check": "X、Y 保持平行结构；两个动作都要有具体内容。"
+    }
+  ],
+  "sources": [
+    [
+      "S1",
+      "教育部教育考试院：英语四六级考试大纲目录及2016年修订版评分描述",
+      "https://cet.neea.edu.cn/html1/folder/16113/1588-1.htm"
+    ],
+    [
+      "S2",
+      "南京大学域名公开整理：2024年6月四级第1套",
+      "https://eol.nju.edu.cn/cet4/papers/202406-1.html"
+    ],
+    [
+      "S3",
+      "南京大学域名公开整理：2024年12月四级第1套",
+      "https://eol.nju.edu.cn/cet4/papers/202412-1.html"
+    ],
+    [
+      "S4",
+      "南京大学域名公开整理：2024年6月六级第1套",
+      "https://eol.nju.edu.cn/cet6/papers/202406-1.html"
+    ],
+    [
+      "S5",
+      "南京大学域名公开整理：2024年12月六级第1套",
+      "https://eol.nju.edu.cn/cet6/papers/202412-1.html"
+    ]
+  ]
+}
